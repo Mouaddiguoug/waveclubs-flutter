@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "405284784773",
+    "project_id": "waveclubs-a4ca3",
+    "storage_bucket": "waveclubs-a4ca3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405284784773:android:eab430e93443e818e637ec",
+        "android_client_info": {
+          "package_name": "com.waveclubs.waveclubs_flutter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "405284784773-tmnmt310b54se2rhc8qhq3sfl8jn7ao3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxAJec3BKZ6YUBtZUcaT10mfXojwCL_-U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "405284784773-tmnmt310b54se2rhc8qhq3sfl8jn7ao3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "405284784773-a0v8fl38fjfn0t4o9ff3is9cm35d765g.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "app.waveclubs.com"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
