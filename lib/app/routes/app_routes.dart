@@ -1,0 +1,28 @@
+part of 'app_pages.dart';
+// DO NOT EDIT. This is code generated via package:get_cli/get_cli.dart
+
+abstract class Routes {
+  Routes._();
+  static const HOME = _Paths.HOME;
+  static const SPLASH = _Paths.SPLASH;
+  static const ONBOARDING_WELCOME = _Paths.ONBOARDING_WELCOME;
+  static const ONBOARDING_LOCATION = _Paths.ONBOARDING_LOCATION;
+  static const ONBOARDING_SKILL = _Paths.ONBOARDING_SKILL;
+  static const ONBOARDING_PREFERENCES = _Paths.ONBOARDING_PREFERENCES;
+  static const ONBOARDING_RECOMMENDATION = _Paths.ONBOARDING_RECOMMENDATION;
+  static const ONBOARDING_SIGNUP = _Paths.ONBOARDING_SIGNUP;
+  static const LOGIN = _Paths.LOGIN;
+}
+
+abstract class _Paths {
+  _Paths._();
+  static const HOME = '/home';
+  static const SPLASH = "/splash";
+  static const ONBOARDING_WELCOME = "/onboarding/welcome";
+  static const ONBOARDING_LOCATION = "/onboarding/location";
+  static const ONBOARDING_SKILL = "/onboarding/skill";
+  static const ONBOARDING_PREFERENCES = "/onboarding/preferences";
+  static const ONBOARDING_RECOMMENDATION = "/onboarding/recommendation";
+  static const ONBOARDING_SIGNUP = "/onboarding/signup";
+  static const LOGIN = "/auth/login";
+}

@@ -3,8 +3,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:waveclubs_flutter/routes/pages.dart';
-import 'package:waveclubs_flutter/routes/paths.dart';
+import 'app/routes/app_pages.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -31,8 +30,8 @@ class WaveClubsApp extends StatelessWidget {
       builder: (context, orientation, deviceType) {
         return GetMaterialApp(
           title: 'WaveClubs',
-          initialRoute: Paths.SPLASH,
-          getPages: Pages.routes,
+          initialRoute: Routes.SPLASH,
+          getPages: AppPages.routes,
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
