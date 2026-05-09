@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Response, FormData, MultipartFile;
@@ -17,8 +19,22 @@ abstract class BaseProvider {
   final box = GetStorage();
   final Logger logger = Logger();
 
+  /// Guard to prevent concurrent refresh attempts
+  bool _isRefreshing = false;
+
+  /// Completer that pending requests wait on while a refresh is in progress
+  Completer<String?>? _refreshCompleter;
+
   /// Public routes that don't need a Bearer token
   static const List<String> _publicRoutes = [
+    ApiConstants.AUTH_LOGIN,
+    ApiConstants.AUTH_SIGNUP,
+    ApiConstants.AUTH_SOCIAL,
+    ApiConstants.AUTH_REFRESH,
+  ];
+
+  /// Routes that should never trigger a token refresh on 401
+  static const List<String> _noRefreshRoutes = [
     ApiConstants.AUTH_LOGIN,
     ApiConstants.AUTH_SIGNUP,
     ApiConstants.AUTH_SOCIAL,
@@ -29,35 +45,68 @@ abstract class BaseProvider {
     _init();
   }
 
-  /// Refresh the access token using the stored refresh token
+  /// Refresh the access token using the stored refresh token.
+  ///
+  /// The backend `/auth/refresh` reads the refresh token from `cookie.Authorization`.
+  /// Dio must send it as a real `Cookie` header so Elysia's cookie parser can find it.
+  /// A **separate** Dio instance is used to avoid triggering the interceptor again.
   Future<String?> _refreshAccessToken() async {
+    // If another call is already refreshing, wait for its result
+    if (_isRefreshing && _refreshCompleter != null) {
+      logger.d('Refresh already in progress — waiting…');
+      return _refreshCompleter!.future;
+    }
+
     final refreshToken = box.read('refresh_token');
-    if (refreshToken == null) return null;
+    if (refreshToken == null) {
+      logger.w('No refresh_token stored — cannot refresh');
+      return null;
+    }
+
+    _isRefreshing = true;
+    _refreshCompleter = Completer<String?>();
 
     try {
-      final response = await Dio(
+      logger.i('Attempting token refresh…');
+
+      // Use a standalone Dio so the request does NOT hit our interceptor
+      final refreshDio = Dio(
         BaseOptions(
           baseUrl: ApiConstants.BASE_URL,
+          connectTimeout: const Duration(seconds: 10),
+          receiveTimeout: const Duration(seconds: 10),
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
+            // Send the refresh token as a Cookie so Elysia's cookie parser
+            // exposes it via `cookie.Authorization`
             'Cookie': 'Authorization=$refreshToken',
           },
         ),
-      ).post(ApiConstants.AUTH_REFRESH);
+      );
+
+      final response = await refreshDio.post(ApiConstants.AUTH_REFRESH);
 
       if (response.statusCode == 200 && response.data != null) {
         final newToken = response.data['token'];
         if (newToken != null) {
           box.write('custom_jwt_token', newToken);
           logger.i('Access token refreshed successfully');
+          _refreshCompleter!.complete(newToken);
           return newToken;
         }
       }
+
+      logger.w('Refresh response did not contain a token');
+      _refreshCompleter!.complete(null);
       return null;
     } catch (e) {
       logger.e('Token refresh failed', error: e);
+      _refreshCompleter!.complete(null);
       return null;
+    } finally {
+      _isRefreshing = false;
+      _refreshCompleter = null;
     }
   }
 
@@ -117,10 +166,8 @@ abstract class BaseProvider {
           switch (statusCode) {
             // ─── 401 Unauthorized — attempt token refresh ───────
             case 401:
-              Logger().i('Attempting to refresh access token');
-              // Don't retry refresh or login endpoints
-              if (path.contains(ApiConstants.AUTH_REFRESH) ||
-                  path.contains(ApiConstants.AUTH_LOGIN)) {
+              // Don't retry auth endpoints — they have their own error handling
+              if (_noRefreshRoutes.any((route) => path.contains(route))) {
                 return handler.next(e);
               }
 
@@ -129,18 +176,32 @@ abstract class BaseProvider {
                 final newToken = await _refreshAccessToken();
 
                 if (newToken != null) {
-                  // Retry the original request with the new token
-                  e.requestOptions.headers['Authorization'] =
-                      'Bearer $newToken';
-                  final retryResponse = await dio.fetch(e.requestOptions);
+                  logger.i('Retrying original request with refreshed token');
+
+                  // Retry the original request with the new token.
+                  // Use a **separate** Dio instance to avoid re-entering
+                  // this interceptor (which could cause an infinite loop).
+                  final retryOptions = e.requestOptions;
+                  retryOptions.headers['Authorization'] = 'Bearer $newToken';
+
+                  final retryDio = Dio(
+                    BaseOptions(
+                      baseUrl: retryOptions.baseUrl,
+                      connectTimeout: const Duration(seconds: 15),
+                      receiveTimeout: const Duration(seconds: 15),
+                    ),
+                  );
+
+                  final retryResponse = await retryDio.fetch(retryOptions);
                   return handler.resolve(retryResponse);
                 }
 
                 // Refresh failed — session expired, force logout
                 _handleSessionExpired();
                 return;
-              } on DioException {
-                // Refresh request itself failed
+              } on DioException catch (retryError) {
+                logger.e('Retry after refresh failed', error: retryError.error);
+                // Refresh or retry failed — session expired
                 _handleSessionExpired();
                 return;
               }

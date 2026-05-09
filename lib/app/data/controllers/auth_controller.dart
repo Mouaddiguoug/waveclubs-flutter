@@ -237,6 +237,8 @@ class AuthController extends GetxController {
       box.write('custom_jwt_token', token);
     }
 
+    print(response);
+
     // Save refresh token (returned by signup/login/social endpoints)
     final refreshToken = response['refreshTokenData']?['token'];
     if (refreshToken != null) {

@@ -40,7 +40,7 @@ class SplashController extends GetxController {
 
     if (onboardingDone) {
       Logger().i('Onboarding done — navigating to signup');
-      Get.offAllNamed(Routes.ONBOARDING_SIGNUP);
+      Get.offAllNamed(Routes.LOGIN);
     } else {
       Logger().i('First launch — starting onboarding');
       Get.offAllNamed(Routes.ONBOARDING_WELCOME);
