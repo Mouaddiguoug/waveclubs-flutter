@@ -1,6 +1,7 @@
+import 'package:waveclubs_flutter/app/data/models/recommendation_item.dart';
+
 import 'base_provider.dart';
 import '../models/explore_category.dart';
-import 'recommendations_provider.dart';
 
 class CategoriesProvider extends BaseProvider {
   Future<List<ExploreCategory>> fetchCategories() async {
@@ -36,6 +37,7 @@ class CategoriesProvider extends BaseProvider {
 
       if (response.statusCode == 200 && response.data != null) {
         final List<dynamic> rawList = response.data['data'] ?? [];
+        print(rawList);
         return rawList
             .map(
               (item) =>

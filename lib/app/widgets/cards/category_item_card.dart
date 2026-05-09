@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:logger/logger.dart';
+import 'package:waveclubs_flutter/app/data/models/recommendation_item.dart';
 import '../../data/providers/recommendations_provider.dart';
 import 'package:intl/intl.dart';
 
@@ -13,7 +14,6 @@ class CategoryItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final data = item.data;
-    Logger().i(data);
     final isCourse = item.type == 'course' || item.type == 'course_template';
 
     final String title = isCourse

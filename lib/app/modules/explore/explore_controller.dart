@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:waveclubs_flutter/app/data/models/recommendation_item.dart';
 import '../../data/models/user.dart';
 import '../../data/models/session.dart';
 import '../../data/models/lesson.dart';
@@ -13,7 +14,8 @@ class ExploreController extends GetxController {
   final box = GetStorage();
   final SessionsProvider _sessionsProvider = SessionsProvider();
   final LessonsProvider _lessonsProvider = LessonsProvider();
-  final RecommendationsProvider _recommendationsProvider = RecommendationsProvider();
+  final RecommendationsProvider _recommendationsProvider =
+      RecommendationsProvider();
   final CategoriesProvider _categoriesProvider = CategoriesProvider();
 
   WaveUser? currentUser;
@@ -27,7 +29,7 @@ class ExploreController extends GetxController {
   RxList<Session> allSessions = <Session>[].obs;
   RxList<Lesson> allLessons = <Lesson>[].obs;
   RxList<RecommendationItem> recommendedItems = <RecommendationItem>[].obs;
-  
+
   RxList<ExploreCategory> categories = <ExploreCategory>[].obs;
   RxString selectedCategoryId = ''.obs;
   RxList<RecommendationItem> categoryItems = <RecommendationItem>[].obs;
@@ -66,13 +68,15 @@ class ExploreController extends GetxController {
       final Set<String> cities = {};
 
       for (var session in fetchedSessions) {
-        if (session.organization?.city != null && session.organization!.city!.isNotEmpty) {
+        if (session.organization?.city != null &&
+            session.organization!.city!.isNotEmpty) {
           cities.add(session.organization!.city!);
         }
       }
 
       for (var lesson in fetchedLessons) {
-        if (lesson.organization?.city != null && lesson.organization!.city!.isNotEmpty) {
+        if (lesson.organization?.city != null &&
+            lesson.organization!.city!.isNotEmpty) {
           cities.add(lesson.organization!.city!);
         }
       }
@@ -84,11 +88,10 @@ class ExploreController extends GetxController {
       } else {
         selectedLocation = 'Everywhere';
       }
-      
+
       // Fetch recommendations and category items for the initially selected location
       _fetchRecommendations();
       _fetchCategoryItems();
-
     } catch (e) {
       selectedLocation = 'Everywhere';
       _fetchRecommendations();
@@ -105,7 +108,7 @@ class ExploreController extends GetxController {
 
     try {
       final items = await _recommendationsProvider.fetchRecommendations(
-        location: selectedLocation == 'Everywhere' ? null : selectedLocation
+        location: selectedLocation == 'Everywhere' ? null : selectedLocation,
       );
       recommendedItems.assignAll(items);
     } catch (e) {
@@ -136,14 +139,14 @@ class ExploreController extends GetxController {
 
   Future<void> _fetchCategoryItems() async {
     if (selectedCategoryId.value.isEmpty) return;
-    
+
     isLoadingCategoryItems = true;
     update();
 
     try {
       final items = await _categoriesProvider.fetchCategoryItems(
         categoryId: selectedCategoryId.value,
-        location: selectedLocation == 'Everywhere' ? null : selectedLocation
+        location: selectedLocation == 'Everywhere' ? null : selectedLocation,
       );
       categoryItems.assignAll(items);
     } catch (e) {
@@ -155,7 +158,8 @@ class ExploreController extends GetxController {
   }
 
   String get userFirstName {
-    if (currentUser?.name == null || currentUser!.name!.isEmpty) return 'Surfer';
+    if (currentUser?.name == null || currentUser!.name!.isEmpty)
+      return 'Surfer';
     return currentUser!.name!.split(' ').first;
   }
 

@@ -8,7 +8,7 @@ class ApiConstants {
     if (Platform.isAndroid) {
       return "http://10.0.2.2:3000";
     } else {
-      return "https://api.waveclubs.com";
+      return "https://bc5d-41-143-51-24.ngrok-free.app";
     }
   }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:waveclubs_flutter/app/data/models/recommendation_item.dart';
 import '../../data/providers/recommendations_provider.dart';
 import 'package:intl/intl.dart';
 
@@ -11,27 +12,31 @@ class RecommendationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final data = item.data as Map<String, dynamic>;
+    final data = item.data;
     final isCourse = item.type == 'course';
-    
+
     // Extract properties safely
-    final String title = isCourse 
-        ? (data['name'] ?? 'Surf Course') 
+    final String title = isCourse
+        ? (data['name'] ?? 'Surf Course')
         : 'Surf Session';
-        
+
     final Map<String, dynamic> org = data['organization'] ?? {};
     final String city = (org['city'] ?? '').toString();
     final String country = (org['country'] ?? '').toString();
     final String location = city.isNotEmpty && country.isNotEmpty
         ? '$city, $country'
-        : city.isNotEmpty ? city : country;
+        : city.isNotEmpty
+        ? city
+        : country;
     final String orgName = org['name'] ?? 'WaveClub';
-    
+
     // Use course images, or org images, or fallback
     List<dynamic> images = data['images'] ?? org['images'] ?? [];
-    String imageUrl = images.isNotEmpty ? images.first : 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=2940&auto=format&fit=crop';
+    String imageUrl = images.isNotEmpty
+        ? images.first
+        : 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=2940&auto=format&fit=crop';
     final dateStr = isCourse ? data['startDate'] : data['date'];
-    
+
     String formattedDate = '';
     if (dateStr != null) {
       try {
@@ -70,7 +75,7 @@ class RecommendationCard extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // Gradient Overlay
           Container(
             decoration: BoxDecoration(
@@ -101,7 +106,9 @@ class RecommendationCard extends StatelessWidget {
                   children: [
                     _buildBadge(
                       text: isCourse ? 'Lesson' : 'Session',
-                      color: isCourse ? const Color(0xFF00D4AA) : const Color(0xFF0096FF),
+                      color: isCourse
+                          ? const Color(0xFF00D4AA)
+                          : const Color(0xFF0096FF),
                     ),
                     if (!isCourse && item.matchScore >= 80)
                       _buildBadge(
@@ -111,7 +118,7 @@ class RecommendationCard extends StatelessWidget {
                       ),
                   ],
                 ),
-                
+
                 // Bottom Info
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,7 +136,11 @@ class RecommendationCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(Icons.location_on, color: Colors.white70, size: 14),
+                        const Icon(
+                          Icons.location_on,
+                          color: Colors.white70,
+                          size: 14,
+                        ),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
@@ -164,7 +175,11 @@ class RecommendationCard extends StatelessWidget {
     );
   }
 
-  Widget _buildBadge({required String text, required Color color, IconData? icon}) {
+  Widget _buildBadge({
+    required String text,
+    required Color color,
+    IconData? icon,
+  }) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(

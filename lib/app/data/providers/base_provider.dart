@@ -117,6 +117,7 @@ abstract class BaseProvider {
           switch (statusCode) {
             // ─── 401 Unauthorized — attempt token refresh ───────
             case 401:
+              Logger().i('Attempting to refresh access token');
               // Don't retry refresh or login endpoints
               if (path.contains(ApiConstants.AUTH_REFRESH) ||
                   path.contains(ApiConstants.AUTH_LOGIN)) {
@@ -147,7 +148,9 @@ abstract class BaseProvider {
             // ─── 400 Bad Request ───────────────────────────────
             case 400:
               final message = _extractMessage(e.response?.data);
-              _showErrorSnackbar(message ?? 'Invalid request. Please check your input.');
+              _showErrorSnackbar(
+                message ?? 'Invalid request. Please check your input.',
+              );
               return handler.next(e);
 
             // ─── 403 Forbidden ─────────────────────────────────
@@ -221,10 +224,7 @@ abstract class BaseProvider {
           ),
           messageText: Text(
             message,
-            style: GoogleFonts.poppins(
-              color: Colors.white70,
-              fontSize: 12,
-            ),
+            style: GoogleFonts.poppins(color: Colors.white70, fontSize: 12),
           ),
         ),
       );
