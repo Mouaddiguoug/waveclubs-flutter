@@ -10,7 +10,7 @@ import '../../routes/app_pages.dart';
 import '../models/user.dart';
 import '../providers/auth_provider.dart' as wave_auth;
 
-class AuthController extends GetxController {
+class AuthService extends GetxService{
   final box = GetStorage();
   final Logger _logger = Logger();
   final wave_auth.AuthProvider _authProvider = wave_auth.AuthProvider();
@@ -102,7 +102,7 @@ class AuthController extends GetxController {
       }
 
       final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      await googleUser.authentication;
       final credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,

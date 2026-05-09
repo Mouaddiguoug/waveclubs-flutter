@@ -5,10 +5,10 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
 import 'package:waveclubs_flutter/app/routes/app_pages.dart';
 
 import '../../../../../res/assets_res.dart';
-import '../../../../data/controllers/auth_controller.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -18,7 +18,7 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
-  final AuthController _authController = Get.put(AuthController());
+  AuthService authService=Get.find();
   final _nameController = TextEditingController();
   final _userNameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -260,7 +260,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         width: 90.w,
                         height: 6.h,
                         child: ElevatedButton(
-                          onPressed: _authController.isLoading.value
+                          onPressed: authService.isLoading.value
                               ? null
                               : _handleSignup,
                           style: ElevatedButton.styleFrom(
@@ -279,7 +279,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             ),
                             elevation: 0,
                           ),
-                          child: _authController.isLoading.value
+                          child: authService.isLoading.value
                               ? SizedBox(
                                   width: 20,
                                   height: 20,
@@ -339,14 +339,14 @@ class _SignupScreenState extends State<SignupScreen> {
                           Ionicons.logo_apple,
                           Colors.white,
                           const Color(0xFF051923),
-                          onPressed: () => _authController.signInWithApple(),
+                          onPressed: () => authService.signInWithApple(),
                         ),
                         _buildSocialBtn(
                           "Continue with Google",
                           Ionicons.logo_google,
                           Colors.white,
                           const Color(0xFF051923),
-                          onPressed: () => _authController.signInWithGoogle(),
+                          onPressed: () => authService.signInWithGoogle(),
                         ),
                       ],
                     ),
@@ -356,14 +356,14 @@ class _SignupScreenState extends State<SignupScreen> {
 
                   // Error message
                   Obx(() {
-                    if (_authController.errorMessage.value.isEmpty) {
+                    if (authService.errorMessage.value.isEmpty) {
                       return const SizedBox.shrink();
                     }
                     return Padding(
                       padding: EdgeInsets.only(bottom: 1.h),
                       child: Center(
                         child: Text(
-                          _authController.errorMessage.value,
+                          authService.errorMessage.value,
                           style: GoogleFonts.poppins(
                             color: Colors.redAccent,
                             fontSize: 12.sp,
@@ -455,7 +455,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
           // Loading overlay
           Obx(() {
-            if (!_authController.isLoading.value) {
+            if (!authService.isLoading.value) {
               return const SizedBox.shrink();
             }
             return Container(
@@ -477,26 +477,26 @@ class _SignupScreenState extends State<SignupScreen> {
     final password = _passwordController.text;
 
     if (name.length < 2) {
-      _authController.errorMessage.value =
+      authService.errorMessage.value =
           'Name must be at least 2 characters.';
       return;
     }
     if (userName.length < 3) {
-      _authController.errorMessage.value =
+      authService.errorMessage.value =
           'Username must be at least 3 characters.';
       return;
     }
     if (!GetUtils.isEmail(email)) {
-      _authController.errorMessage.value = 'Please enter a valid email.';
+      authService.errorMessage.value = 'Please enter a valid email.';
       return;
     }
     if (password.length < 8) {
-      _authController.errorMessage.value =
+      authService.errorMessage.value =
           'Password must be at least 8 characters.';
       return;
     }
 
-    _authController.signup(
+    authService.signup(
       email: email,
       password: password,
       name: name,

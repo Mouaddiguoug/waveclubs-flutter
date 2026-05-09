@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:logger/logger.dart';
+import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
 import 'package:waveclubs_flutter/app/routes/app_pages.dart';
 
-import '../../../data/controllers/auth_controller.dart';
 
 class SplashController extends GetxController {
   final box = GetStorage();
@@ -18,14 +18,14 @@ class SplashController extends GetxController {
     await Future.delayed(const Duration(seconds: 2));
 
     // Register AuthController globally so it's available everywhere
-    final authController = Get.put(AuthController(), permanent: true);
+    AuthService authService=Get.find();
 
     // 1. Check if user has a stored JWT
     final bool hasToken = box.read('custom_jwt_token') != null;
 
     if (hasToken) {
       // 2. Validate the token with the backend
-      final isValid = await authController.validateSession();
+      final isValid = await authService.validateSession();
       if (isValid) {
         Logger().i('Session valid — navigating to home');
         Get.offAllNamed(Routes.HOME);

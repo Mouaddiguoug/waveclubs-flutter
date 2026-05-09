@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
 import '../../../../res/assets_res.dart';
-import '../../../data/controllers/auth_controller.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -16,7 +16,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final AuthController _authController = Get.find<AuthController>();
+ AuthService authService=Get.find();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
@@ -235,14 +235,14 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   // Error message
                   Obx(() {
-                    if (_authController.errorMessage.value.isEmpty) {
+                    if (authService.errorMessage.value.isEmpty) {
                       return const SizedBox.shrink();
                     }
                     return Padding(
                       padding: EdgeInsets.only(bottom: 1.h),
                       child: Center(
                         child: Text(
-                          _authController.errorMessage.value,
+                          authService.errorMessage.value,
                           style: GoogleFonts.poppins(
                             color: Colors.redAccent,
                             fontSize: 12.sp,
@@ -262,7 +262,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: 90.w,
                         height: 6.h,
                         child: ElevatedButton(
-                          onPressed: _authController.isLoading.value
+                          onPressed: authService.isLoading.value
                               ? null
                               : _handleLogin,
                           style: ElevatedButton.styleFrom(
@@ -276,7 +276,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             elevation: 0,
                           ),
-                          child: _authController.isLoading.value
+                          child: authService.isLoading.value
                               ? SizedBox(
                                   width: 20,
                                   height: 20,
@@ -335,14 +335,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           Ionicons.logo_apple,
                           Colors.white,
                           const Color(0xFF051923),
-                          onPressed: () => _authController.signInWithApple(),
+                          onPressed: () => authService.signInWithApple(),
                         ),
                         _buildSocialBtn(
                           "Continue with Google",
                           Ionicons.logo_google,
                           Colors.white,
                           const Color(0xFF051923),
-                          onPressed: () => _authController.signInWithGoogle(),
+                          onPressed: () => authService.signInWithGoogle(),
                         ),
                       ],
                     ),
@@ -414,7 +414,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
           // Loading overlay
           Obx(() {
-            if (!_authController.isLoading.value) {
+            if (!authService.isLoading.value) {
               return const SizedBox.shrink();
             }
             return Container(
@@ -434,14 +434,14 @@ class _LoginScreenState extends State<LoginScreen> {
     final password = _passwordController.text;
 
     if (!GetUtils.isEmail(email)) {
-      _authController.errorMessage.value = 'Please enter a valid email.';
+      authService.errorMessage.value = 'Please enter a valid email.';
       return;
     }
     if (password.isEmpty) {
-      _authController.errorMessage.value = 'Please enter your password.';
+      authService.errorMessage.value = 'Please enter your password.';
       return;
     }
 
-    _authController.login(email: email, password: password);
+    authService.login(email: email, password: password);
   }
 }
