@@ -1,30 +1,33 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:waveclubs_flutter/app/data/models/recommendation_item.dart';
-import '../../data/models/user.dart';
-import '../../data/models/session.dart';
-import '../../data/models/lesson.dart';
-import '../../data/providers/sessions_provider.dart';
-import '../../data/providers/lessons_provider.dart';
-import '../../data/providers/recommendations_provider.dart';
-import '../../data/models/explore_category.dart';
-import '../../data/providers/categories_provider.dart';
+import 'package:logger/logger.dart';
+import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
 
-class ExploreController extends GetxController {
+import '../models/explore_category.dart';
+import '../models/lesson.dart';
+import '../models/recommendation_item.dart';
+import '../models/session.dart';
+import '../providers/categories_provider.dart';
+import '../providers/lessons_provider.dart';
+import '../providers/recommendations_provider.dart';
+import '../providers/sessions_provider.dart';
+
+class DataService extends GetxService {
   final box = GetStorage();
   final SessionsProvider _sessionsProvider = SessionsProvider();
   final LessonsProvider _lessonsProvider = LessonsProvider();
   final RecommendationsProvider _recommendationsProvider =
       RecommendationsProvider();
   final CategoriesProvider _categoriesProvider = CategoriesProvider();
+  AuthService authService = Get.find();
 
-  WaveUser? currentUser;
-  bool isLoadingLocations = true;
-  bool isLoadingRecommendations = true;
-  bool isLoadingCategories = true;
-  bool isLoadingCategoryItems = false;
+  var isLoadingLocations = true.obs;
+  var isLoadingRecommendations = true.obs;
+  var isLoadingCategories = true.obs;
+  var isLoadingCategoryItems = false.obs;
   List<String> dynamicLocations = [];
-  String selectedLocation = 'Loading...';
+  var selectedLocation = 'Loading...'.obs;
+  Rxn<String> userFirstName = Rxn<String>(null);
 
   RxList<Session> allSessions = <Session>[].obs;
   RxList<Lesson> allLessons = <Lesson>[].obs;
@@ -34,11 +37,10 @@ class ExploreController extends GetxController {
   RxString selectedCategoryId = ''.obs;
   RxList<RecommendationItem> categoryItems = <RecommendationItem>[].obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    _loadUserData();
+  void init() {
     _fetchInitialData();
+    userFirstName.value =
+        authService.currentUser.value?.name?.split(' ').first ?? "Surfer";
   }
 
   Future<void> _fetchInitialData() async {
@@ -46,17 +48,8 @@ class ExploreController extends GetxController {
     _fetchLocations();
   }
 
-  void _loadUserData() {
-    final userData = box.read('user_data');
-    if (userData != null) {
-      currentUser = WaveUser.fromJson(Map<String, dynamic>.from(userData));
-      update();
-    }
-  }
-
   Future<void> _fetchLocations() async {
-    isLoadingLocations = true;
-    update();
+    isLoadingLocations(true);
 
     try {
       final fetchedSessions = await _sessionsProvider.fetchSessions();
@@ -84,44 +77,42 @@ class ExploreController extends GetxController {
       dynamicLocations = cities.toList()..sort();
 
       if (dynamicLocations.isNotEmpty) {
-        selectedLocation = dynamicLocations.first;
+        selectedLocation(dynamicLocations.first);
       } else {
-        selectedLocation = 'Everywhere';
+        selectedLocation('Everywhere');
       }
 
       // Fetch recommendations and category items for the initially selected location
       _fetchRecommendations();
       _fetchCategoryItems();
     } catch (e) {
-      selectedLocation = 'Everywhere';
+      selectedLocation('Everywhere');
       _fetchRecommendations();
       _fetchCategoryItems();
     } finally {
-      isLoadingLocations = false;
-      update();
+      isLoadingLocations(false);
     }
   }
 
   Future<void> _fetchRecommendations() async {
-    isLoadingRecommendations = true;
-    update();
+    isLoadingRecommendations(true);
 
     try {
       final items = await _recommendationsProvider.fetchRecommendations(
-        location: selectedLocation == 'Everywhere' ? null : selectedLocation,
+        location: selectedLocation.value == 'Everywhere'
+            ? null
+            : selectedLocation.value,
       );
       recommendedItems.assignAll(items);
     } catch (e) {
-      print('Error in _fetchRecommendations: $e');
+      Logger().i('Error in _fetchRecommendations: $e');
     } finally {
-      isLoadingRecommendations = false;
-      update();
+      isLoadingRecommendations(false);
     }
   }
 
   Future<void> _fetchCategories() async {
-    isLoadingCategories = true;
-    update();
+    isLoadingCategories(true);
 
     try {
       final items = await _categoriesProvider.fetchCategories();
@@ -130,48 +121,38 @@ class ExploreController extends GetxController {
         selectedCategoryId.value = categories.first.id;
       }
     } catch (e) {
-      print('Error fetching categories: $e');
+      Logger().i('Error fetching categories: $e');
     } finally {
-      isLoadingCategories = false;
-      update();
+      isLoadingCategories(false);
     }
   }
 
   Future<void> _fetchCategoryItems() async {
     if (selectedCategoryId.value.isEmpty) return;
 
-    isLoadingCategoryItems = true;
-    update();
+    isLoadingCategoryItems(true);
 
     try {
       final items = await _categoriesProvider.fetchCategoryItems(
         categoryId: selectedCategoryId.value,
-        location: selectedLocation == 'Everywhere' ? null : selectedLocation,
+        location: selectedLocation.value == 'Everywhere' ? null : selectedLocation.value,
       );
       categoryItems.assignAll(items);
     } catch (e) {
-      print('Error fetching category items: $e');
+      Logger().i('Error fetching category items: $e');
     } finally {
-      isLoadingCategoryItems = false;
-      update();
+      isLoadingCategoryItems(false);
     }
-  }
-
-  String get userFirstName {
-    if (currentUser?.name == null || currentUser!.name!.isEmpty)
-      return 'Surfer';
-    return currentUser!.name!.split(' ').first;
   }
 
   List<String> get availableLocations => dynamicLocations;
 
   void setLocation(String location) {
-    if (selectedLocation != location) {
-      selectedLocation = location;
+    if (selectedLocation.value != location) {
+      selectedLocation(location);
       _fetchRecommendations(); // Refetch when location changes
       _fetchCategoryItems();
     }
-    update();
   }
 
   void setCategory(String categoryId) {

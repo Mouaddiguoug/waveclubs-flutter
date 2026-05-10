@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/logger.dart';
+import 'package:waveclubs_flutter/app/data/services/data_service.dart';
 
 import '../../routes/app_pages.dart';
 import '../models/user.dart';
@@ -48,6 +49,8 @@ class AuthService extends GetxService{
 
       _persistAuth(response);
       _logger.i('Signup successful for $email');
+      DataService dataService=Get.find();
+      dataService.init();
       Get.offAllNamed(Routes.HOME);
     } on DioException catch (e) {
       // BaseProvider shows snackbar; set inline error for the form
@@ -73,6 +76,8 @@ class AuthService extends GetxService{
 
       _persistAuth(response);
       _logger.i('Login successful for $email');
+      DataService dataService=Get.find();
+      dataService.init();
       Get.offAllNamed(Routes.HOME);
     } on DioException catch (e) {
       errorMessage.value = _extractErrorMessage(e);
@@ -311,6 +316,8 @@ class AuthService extends GetxService{
       final isValid = await validateSession();
       if (isValid) {
         Logger().i('Session valid — navigating to home');
+        DataService dataService = Get.find();
+        dataService.init();
         Get.offAllNamed(Routes.HOME);
         FlutterNativeSplash.remove();
         return;

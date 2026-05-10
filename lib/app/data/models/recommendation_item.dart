@@ -27,3 +27,42 @@ class RecommendationItem {
     return {};
   }
 }
+
+
+class RecommendationItemData{
+  final String id;
+  final String name;
+  final String city;
+  final String country;
+  final String type;
+  final List<String> images;
+
+  RecommendationItemData({
+    required this.id,
+    required this.name,
+    required this.city,
+    required this.country,
+    required this.type,
+    required this.images,
+  });
+
+  factory RecommendationItemData.fromJson(Map<String, dynamic> json) {
+    return RecommendationItemData(
+      id: json['id'],
+      name: json['name'],
+      city: json['city'],
+      country: json['country'],
+      type: json['type'],
+      images: json['images']?.cast<String>() ?? <String>[],
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'city': city,
+    'country': country,
+    'type': type,
+    'images': images,
+  };
+}

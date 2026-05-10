@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:waveclubs_flutter/app/modules/home/bindings/home_binding.dart';
+import 'package:waveclubs_flutter/app/modules/home/views/home_view.dart';
 
 import '../modules/auth/views/login_screen.dart';
 import '../modules/onboarding/bindings/onboarding_binding.dart';
@@ -8,7 +10,6 @@ import '../modules/onboarding/views/recommendation/recommendation_screen.dart';
 import '../modules/onboarding/views/signup/signup_screen.dart';
 import '../modules/onboarding/views/skill/skill_screen.dart';
 import '../modules/onboarding/views/welcome/welcome_screen.dart';
-import '../widgets/bottom_bar.dart';
 
 part 'app_routes.dart';
 
@@ -61,7 +62,8 @@ class AppPages {
     ),
     GetPage(
       name: Routes.HOME,
-      page: () => const BottomBarScreen(),
+      page: () => const HomeView(),
+      binding: HomeBinding(),
       transition: Transition.fadeIn,
     ),
   ];
