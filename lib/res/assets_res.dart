@@ -8,6 +8,7 @@ class AssetsRes {
 
   static const String PROJECT_NAME = 'waveclubs_flutter';
   static const String PROJECT_VERSION = '1.0.0+1';
+  static const String POPPINS = 'assets/images/Poppins.zip';
   static const String COLOR_SHARP_LEFT = 'assets/images/color_sharp_left.png';
   static const String COLOR_SHARP_RIGHT = 'assets/images/color_sharp_right.png';
   static const String ICON_LOGO = 'assets/images/icon_logo.png';

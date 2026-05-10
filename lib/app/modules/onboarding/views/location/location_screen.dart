@@ -24,6 +24,7 @@ class LocationScreen extends GetView<OnboardingController> {
     try {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
+        Geolocator.openLocationSettings();
         // Show error or handle logically
         return;
       }

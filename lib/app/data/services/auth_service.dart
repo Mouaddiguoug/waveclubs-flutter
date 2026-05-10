@@ -16,7 +16,7 @@ class AuthService extends GetxService{
   final Logger _logger = Logger();
   final wave_auth.AuthProvider _authProvider = wave_auth.AuthProvider();
 
-  Rx<WaveUser?> currentUser = Rx<WaveUser?>(null);
+  Rxn<WaveUser> currentUser = Rxn<WaveUser>(null);
   RxBool isLoading = false.obs;
   RxString errorMessage = ''.obs;
 
@@ -302,14 +302,13 @@ class AuthService extends GetxService{
   Future<void> initApp() async{
 
     // Register AuthController globally so it's available everywhere
-    AuthService authService=Get.find();
 
     // 1. Check if user has a stored JWT
     final bool hasToken = box.read('custom_jwt_token') != null;
 
     if (hasToken) {
       // 2. Validate the token with the backend
-      final isValid = await authService.validateSession();
+      final isValid = await validateSession();
       if (isValid) {
         Logger().i('Session valid — navigating to home');
         Get.offAllNamed(Routes.HOME);

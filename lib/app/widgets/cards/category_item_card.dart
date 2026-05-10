@@ -9,7 +9,7 @@ import 'package:intl/intl.dart';
 class CategoryItemCard extends StatelessWidget {
   final RecommendationItem item;
 
-  const CategoryItemCard({Key? key, required this.item}) : super(key: key);
+  const CategoryItemCard({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
