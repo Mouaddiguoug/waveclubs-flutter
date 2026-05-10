@@ -498,6 +498,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
                 itemCount: ctrl.categoryItems.length,
                 itemBuilder: (context, index) {
+                  Logger().i(ctrl.categoryItems[index]);
                   return CategoryItemCard(item: ctrl.categoryItems[index]);
                 },
               ),

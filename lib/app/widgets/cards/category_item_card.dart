@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:logger/logger.dart';
+import 'package:sizer/sizer.dart';
 import 'package:waveclubs_flutter/app/data/models/recommendation_item.dart';
 import '../../data/providers/recommendations_provider.dart';
 import 'package:intl/intl.dart';
@@ -90,7 +91,7 @@ class CategoryItemCard extends StatelessWidget {
                     title,
                     style: GoogleFonts.poppins(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
                     ),
                     maxLines: 2,
@@ -112,7 +113,7 @@ class CategoryItemCard extends StatelessWidget {
                               location,
                               style: GoogleFonts.poppins(
                                 color: Colors.white70,
-                                fontSize: 10,
+                                fontSize: 13.sp,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
