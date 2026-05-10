@@ -33,13 +33,6 @@ abstract class BaseProvider {
     ApiConstants.AUTH_REFRESH,
   ];
 
-  /// Routes that should never trigger a token refresh on 401
-  static const List<String> _noRefreshRoutes = [
-    ApiConstants.AUTH_LOGIN,
-    ApiConstants.AUTH_SIGNUP,
-    ApiConstants.AUTH_SOCIAL,
-    ApiConstants.AUTH_REFRESH,
-  ];
 
   BaseProvider() {
     _init();
@@ -167,7 +160,7 @@ abstract class BaseProvider {
             // ─── 401 Unauthorized — attempt token refresh ───────
             case 401:
               // Don't retry auth endpoints — they have their own error handling
-              if (_noRefreshRoutes.any((route) => path.contains(route))) {
+              if (_publicRoutes.any((route) => path.contains(route))) {
                 return handler.next(e);
               }
 

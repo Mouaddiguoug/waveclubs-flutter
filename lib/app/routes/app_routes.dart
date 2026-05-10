@@ -4,7 +4,6 @@ part of 'app_pages.dart';
 abstract class Routes {
   Routes._();
   static const HOME = _Paths.HOME;
-  static const SPLASH = _Paths.SPLASH;
   static const ONBOARDING_WELCOME = _Paths.ONBOARDING_WELCOME;
   static const ONBOARDING_LOCATION = _Paths.ONBOARDING_LOCATION;
   static const ONBOARDING_SKILL = _Paths.ONBOARDING_SKILL;
@@ -17,7 +16,6 @@ abstract class Routes {
 abstract class _Paths {
   _Paths._();
   static const HOME = '/home';
-  static const SPLASH = "/splash";
   static const ONBOARDING_WELCOME = "/onboarding/welcome";
   static const ONBOARDING_LOCATION = "/onboarding/location";
   static const ONBOARDING_SKILL = "/onboarding/skill";
