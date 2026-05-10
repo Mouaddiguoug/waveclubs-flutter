@@ -21,11 +21,10 @@ class ProfileView extends GetView<HomeController> {
               padding: EdgeInsets.symmetric(horizontal: 6.w),
               child: Column(
                 children: [
-                  SizedBox(height: 2.h),
+                  SizedBox(height:1.5.h),
                   _buildStatsRow(),
-                  SizedBox(height: 3.h),
                   _buildSurfPreferences(),
-                  SizedBox(height: 3.h),
+                  SizedBox(height: 1.5.h),
                   _buildMenuSection(),
                   SizedBox(height: 3.h),
                   _buildSignOutButton(),
@@ -45,7 +44,7 @@ class ProfileView extends GetView<HomeController> {
         children: [
           // Background gradient
           Container(
-            height: 30.h,
+            height: 25.h,
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
@@ -405,6 +404,11 @@ class ProfileView extends GetView<HomeController> {
         onTap: () => _comingSoon('Privacy & Security'),
       ),
       _MenuItem(
+        icon: Ionicons.language,
+        label: 'Language',
+        onTap: () => _comingSoon('Help & Support'),
+      ),
+      _MenuItem(
         icon: Ionicons.help_circle_outline,
         label: 'Help & Support',
         onTap: () => _comingSoon('Help & Support'),
@@ -413,6 +417,12 @@ class ProfileView extends GetView<HomeController> {
         icon: Ionicons.information_circle_outline,
         label: 'About WaveClubs',
         onTap: () => _comingSoon('About WaveClubs'),
+      ),
+      _MenuItem(
+        icon: Ionicons.trash,
+        label: 'Delete Account',
+        color: Colors.red,
+        onTap: () => _comingSoon('Delete Account'),
       ),
     ];
 
@@ -436,22 +446,22 @@ class ProfileView extends GetView<HomeController> {
             Container(
               padding: const EdgeInsets.all(7),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.05),
+                color: item.color?.withOpacity(0.08) ?? Colors.white.withOpacity(0.05),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(item.icon, color: Colors.white54, size: 18),
+              child: Icon(item.icon, color:item.color ?? Colors.white24, size: 18),
             ),
             SizedBox(width: 3.w),
             Expanded(
               child: Text(
                 item.label,
                 style: GoogleFonts.poppins(
-                  color: Colors.white70,
+                  color: item.color ?? Colors.white70,
                   fontSize: 13.sp,
                 ),
               ),
             ),
-            const Icon(
+            Icon(
               Ionicons.chevron_forward,
               color: Colors.white24,
               size: 16,
@@ -515,10 +525,12 @@ class _MenuItem {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final Color? color;
 
   const _MenuItem({
     required this.icon,
     required this.label,
     required this.onTap,
+    this.color,
   });
 }

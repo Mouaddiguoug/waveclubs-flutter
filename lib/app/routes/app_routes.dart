@@ -11,6 +11,7 @@ abstract class Routes {
   static const ONBOARDING_RECOMMENDATION = _Paths.ONBOARDING_RECOMMENDATION;
   static const ONBOARDING_SIGNUP = _Paths.ONBOARDING_SIGNUP;
   static const LOGIN = _Paths.LOGIN;
+  static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
 }
 
 abstract class _Paths {
@@ -23,4 +24,5 @@ abstract class _Paths {
   static const ONBOARDING_RECOMMENDATION = "/onboarding/recommendation";
   static const ONBOARDING_SIGNUP = "/onboarding/signup";
   static const LOGIN = "/auth/login";
+  static const EDIT_PROFILE = '/edit-profile';
 }

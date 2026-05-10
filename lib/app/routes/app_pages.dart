@@ -1,8 +1,10 @@
 import 'package:get/get.dart';
-import 'package:waveclubs_flutter/app/modules/home/bindings/home_binding.dart';
-import 'package:waveclubs_flutter/app/modules/home/views/home_view.dart';
 
 import '../modules/auth/views/login_screen.dart';
+import '../modules/edit_profile/bindings/edit_profile_binding.dart';
+import '../modules/edit_profile/views/edit_profile_view.dart';
+import '../modules/home/bindings/home_binding.dart';
+import '../modules/home/views/home_view.dart';
 import '../modules/onboarding/bindings/onboarding_binding.dart';
 import '../modules/onboarding/views/location/location_screen.dart';
 import '../modules/onboarding/views/preferences/preferences_screen.dart';
@@ -65,6 +67,11 @@ class AppPages {
       page: () => const HomeView(),
       binding: HomeBinding(),
       transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: _Paths.EDIT_PROFILE,
+      page: () => const EditProfileView(),
+      binding: EditProfileBinding(),
     ),
   ];
 }
