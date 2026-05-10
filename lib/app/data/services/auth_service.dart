@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -294,5 +295,41 @@ class AuthService extends GetxService{
     } catch (_) {
       return false;
     }
+  }
+
+
+
+  Future<void> initApp() async{
+
+    // Register AuthController globally so it's available everywhere
+    AuthService authService=Get.find();
+
+    // 1. Check if user has a stored JWT
+    final bool hasToken = box.read('custom_jwt_token') != null;
+
+    if (hasToken) {
+      // 2. Validate the token with the backend
+      final isValid = await authService.validateSession();
+      if (isValid) {
+        Logger().i('Session valid — navigating to home');
+        Get.offAllNamed(Routes.HOME);
+        return;
+      }
+      // Token invalid/expired — fall through
+      Logger().w('Session invalid — clearing token');
+    }
+
+    // 3. Check onboarding completion
+    final bool onboardingDone = box.read('onboarding_completed') ?? false;
+
+    if (onboardingDone) {
+      Logger().i('Onboarding done — navigating to signup');
+      Get.offAllNamed(Routes.LOGIN);
+    } else {
+      Logger().i('First launch — starting onboarding');
+      Get.offAllNamed(Routes.ONBOARDING_WELCOME);
+    }
+
+    FlutterNativeSplash.remove();
   }
 }

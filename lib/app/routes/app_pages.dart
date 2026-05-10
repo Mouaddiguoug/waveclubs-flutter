@@ -8,8 +8,6 @@ import '../modules/onboarding/views/recommendation/recommendation_screen.dart';
 import '../modules/onboarding/views/signup/signup_screen.dart';
 import '../modules/onboarding/views/skill/skill_screen.dart';
 import '../modules/onboarding/views/welcome/welcome_screen.dart';
-import '../modules/splash/bindings/splash_binding.dart';
-import '../modules/splash/views/splash.dart';
 import '../widgets/bottom_bar.dart';
 
 part 'app_routes.dart';
@@ -17,14 +15,9 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.SPLASH;
+  static const INITIAL = Routes.ONBOARDING_WELCOME;
 
   static final routes = [
-    GetPage(
-      name: Routes.SPLASH,
-      page: () => const Splash(),
-      binding: SplashBinding(),
-    ),
     GetPage(
       name: Routes.ONBOARDING_WELCOME,
       page: () => const WelcomeScreen(),

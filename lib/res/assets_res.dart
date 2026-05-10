@@ -11,6 +11,7 @@ class AssetsRes {
   static const String COLOR_SHARP_LEFT = 'assets/images/color_sharp_left.png';
   static const String COLOR_SHARP_RIGHT = 'assets/images/color_sharp_right.png';
   static const String ICON_LOGO = 'assets/images/icon_logo.png';
+  static const String ICON_LOGO_SPLASH = 'assets/images/icon_logo_splash.png';
   static const String LOGO = 'assets/images/logo.png';
   static const String WELCOME_SCREEN = 'assets/images/welcome_screen.png';
 }
