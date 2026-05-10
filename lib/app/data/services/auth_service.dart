@@ -312,6 +312,7 @@ class AuthService extends GetxService{
       if (isValid) {
         Logger().i('Session valid — navigating to home');
         Get.offAllNamed(Routes.HOME);
+        FlutterNativeSplash.remove();
         return;
       }
       // Token invalid/expired — fall through
