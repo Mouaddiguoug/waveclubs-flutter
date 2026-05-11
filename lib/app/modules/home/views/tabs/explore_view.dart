@@ -2,32 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
-import 'package:logger/logger.dart';
 import 'package:sizer/sizer.dart';
-import '../../../../res/assets_res.dart';
-import '../explore_controller.dart';
-import '../../../widgets/cards/recommendation_card.dart';
-import '../../../widgets/cards/category_item_card.dart';
+import 'package:waveclubs_flutter/app/data/services/data_service.dart';
 
-class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key});
+import '../../../../../res/assets_res.dart';
+import '../../../../widgets/cards/category_item_card.dart';
+import '../../../../widgets/cards/recommendation_card.dart';
 
-  @override
-  State<ExploreScreen> createState() => _ExploreScreenState();
-}
+class ExploreView extends StatelessWidget {
+  const ExploreView({super.key});
 
-class _ExploreScreenState extends State<ExploreScreen> {
-  // Initialize the controller
-  late final ExploreController controller;
-
-  @override
-  void initState() {
-    super.initState();
-    // Ensure controller is registered
-    controller = Get.put(ExploreController());
-  }
-
-  void _showLocationBottomSheet(BuildContext context, ExploreController ctrl) {
+  void _showLocationBottomSheet(BuildContext context, DataService ctrl) {
     Get.bottomSheet(
       Container(
         padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 5.w),
@@ -103,6 +88,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    DataService dataService = Get.find();
     return Scaffold(
       backgroundColor: const Color(0xFF051923),
       body: Stack(
@@ -132,51 +118,47 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        GetBuilder<ExploreController>(
-                          builder: (ctrl) {
-                            return Text(
-                              'Hello, ${ctrl.userFirstName}!',
-                              style: GoogleFonts.poppins(
-                                color: Colors.white,
-                                fontSize: 20.sp,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            );
-                          },
+                        Obx(
+                          () => Text(
+                            'Hello, ${dataService.userFirstName}!',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 20.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                         SizedBox(height: 0.5.h),
-                        GetBuilder<ExploreController>(
-                          builder: (ctrl) {
-                            return GestureDetector(
-                              onTap: () =>
-                                  _showLocationBottomSheet(context, ctrl),
-                              behavior: HitTestBehavior.opaque,
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Ionicons.location_outline,
-                                    color: const Color(0xFF00D4AA),
-                                    size: 14.sp,
-                                  ),
-                                  SizedBox(width: 1.w),
-                                  Text(
-                                    ctrl.selectedLocation,
-                                    style: GoogleFonts.poppins(
-                                      color: Colors.white70,
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                  SizedBox(width: 1.w),
-                                  Icon(
-                                    Ionicons.chevron_down,
-                                    color: Colors.white70,
-                                    size: 12.sp,
-                                  ),
-                                ],
+                        GestureDetector(
+                          onTap: () =>
+                              _showLocationBottomSheet(context, dataService),
+                          behavior: HitTestBehavior.opaque,
+                          child: Row(
+                            children: [
+                              Icon(
+                                Ionicons.location_outline,
+                                color: const Color(0xFF00D4AA),
+                                size: 14.sp,
                               ),
-                            );
-                          },
+                              SizedBox(width: 1.w),
+                              Obx(
+                                () => Text(
+                                  dataService.selectedLocation.value,
+                                  style: GoogleFonts.poppins(
+                                    color: Colors.white70,
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 1.w),
+                              Icon(
+                                Ionicons.chevron_down,
+                                color: Colors.white70,
+                                size: 12.sp,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -284,16 +266,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
               // Main Content Area
               Expanded(
-                child: GetBuilder<ExploreController>(
-                  builder: (ctrl) {
-                    return ListView(
-                      padding: const EdgeInsets.only(top: 24, bottom: 100),
-                      children: [
-                        _buildRecommendationsSection(ctrl),
-                        _buildCategoriesSection(ctrl),
-                      ],
-                    );
-                  },
+                child: ListView(
+                  padding: const EdgeInsets.only(top: 24, bottom: 100),
+                  children: [
+                    _buildRecommendationsSection(dataService),
+                    Obx(() => _buildCategoriesSection(dataService)),
+                  ],
                 ),
               ),
             ],
@@ -303,7 +281,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  Widget _buildRecommendationsSection(ExploreController ctrl) {
+  Widget _buildRecommendationsSection(DataService ctrl) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -342,43 +320,41 @@ class _ExploreScreenState extends State<ExploreScreen> {
         const SizedBox(height: 16),
         SizedBox(
           height: 250,
-          child: Builder(
-            builder: (context) {
-              if (ctrl.isLoadingRecommendations) {
-                return const Center(
-                  child: CircularProgressIndicator(color: Color(0xFF00D4AA)),
-                );
-              }
+          child: Obx(() {
+            if (ctrl.isLoadingRecommendations.value) {
+              return const Center(
+                child: CircularProgressIndicator(color: Color(0xFF00D4AA)),
+              );
+            }
 
-              if (ctrl.recommendedItems.isEmpty) {
-                return Center(
-                  child: Text(
-                    'No recommendations found for this location.',
-                    style: GoogleFonts.poppins(color: Colors.white54),
-                  ),
-                );
-              }
-
-              return Padding(
-                padding: EdgeInsets.only(left: 5.w),
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: ctrl.recommendedItems.length,
-                  itemBuilder: (context, index) {
-                    final item = ctrl.recommendedItems[index];
-                    return RecommendationCard(item: item);
-                  },
+            if (ctrl.recommendedItems.isEmpty) {
+              return Center(
+                child: Text(
+                  'No recommendations found for this location.',
+                  style: GoogleFonts.poppins(color: Colors.white54),
                 ),
               );
-            },
-          ),
+            }
+
+            return Padding(
+              padding: EdgeInsets.only(left: 5.w),
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: ctrl.recommendedItems.length,
+                itemBuilder: (context, index) {
+                  final item = ctrl.recommendedItems[index];
+                  return RecommendationCard(item: item);
+                },
+              ),
+            );
+          }),
         ),
       ],
     );
   }
 
-  Widget _buildCategoriesSection(ExploreController ctrl) {
-    if (ctrl.isLoadingCategories) {
+  Widget _buildCategoriesSection(DataService ctrl) {
+    if (ctrl.isLoadingCategories.value) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(
@@ -408,85 +384,94 @@ class _ExploreScreenState extends State<ExploreScreen> {
         // Pills
         SizedBox(
           height: 40,
-          child: ListView.separated(
-            padding: EdgeInsets.symmetric(horizontal: 5.w),
-            scrollDirection: Axis.horizontal,
-            itemCount: ctrl.categories.length,
-            separatorBuilder: (context, index) => const SizedBox(width: 12),
-            itemBuilder: (context, index) {
-              final category = ctrl.categories[index];
-              final isSelected = ctrl.selectedCategoryId.value == category.id;
-              final catColor = _parseColor(category.color);
+          child: Obx(
+            () => ListView.separated(
+              padding: EdgeInsets.symmetric(horizontal: 5.w),
+              scrollDirection: Axis.horizontal,
+              itemCount: ctrl.categories.length,
+              separatorBuilder: (context, index) => const SizedBox(width: 12),
+              itemBuilder: (context, index) {
+                final category = ctrl.categories[index];
+                final catColor = _parseColor(category.color);
 
-              return GestureDetector(
-                onTap: () => ctrl.setCategory(category.id),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? catColor.withOpacity(0.2)
-                        : const Color(0xFF0A2A3C),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: isSelected
-                          ? catColor.withOpacity(0.5)
-                          : Colors.white10,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        _getCategoryIcon(category.icon),
-                        size: 16,
-                        color: isSelected ? catColor : Colors.white54,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        category.title,
-                        style: GoogleFonts.poppins(
-                          color: isSelected ? catColor : Colors.white54,
-                          fontSize: 12,
-                          fontWeight: isSelected
-                              ? FontWeight.w600
-                              : FontWeight.w500,
+                return GestureDetector(
+                  onTap: () => ctrl.setCategory(category.id),
+                  child: Obx(
+                    () => AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: ctrl.selectedCategoryId.value == category.id
+                            ? catColor.withOpacity(0.2)
+                            : const Color(0xFF0A2A3C),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: ctrl.selectedCategoryId.value == category.id
+                              ? catColor.withOpacity(0.5)
+                              : Colors.white10,
                         ),
                       ),
-                    ],
+                      child: Row(
+                        children: [
+                          Icon(
+                            _getCategoryIcon(category.icon),
+                            size: 16,
+                            color: ctrl.selectedCategoryId.value == category.id
+                                ? catColor
+                                : Colors.white54,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            category.title,
+                            style: GoogleFonts.poppins(
+                              color:
+                                  ctrl.selectedCategoryId.value == category.id
+                                  ? catColor
+                                  : Colors.white54,
+                              fontSize: 12,
+                              fontWeight:
+                                  ctrl.selectedCategoryId.value == category.id
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
         const SizedBox(height: 24),
         // Grid
-        Builder(
-          builder: (context) {
-            if (ctrl.isLoadingCategoryItems) {
-              return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 40),
-                child: Center(
-                  child: CircularProgressIndicator(color: Color(0xFF00D4AA)),
-                ),
-              );
-            }
+        Obx(() {
+          if (ctrl.isLoadingCategoryItems.value) {
+            return const Padding(
+              padding: EdgeInsets.symmetric(vertical: 40),
+              child: Center(
+                child: CircularProgressIndicator(color: Color(0xFF00D4AA)),
+              ),
+            );
+          }
 
-            if (ctrl.categoryItems.isEmpty) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 40),
-                child: Center(
-                  child: Text(
-                    'No items found in this category.',
-                    style: GoogleFonts.poppins(color: Colors.white54),
-                  ),
-                ),
-              );
-            }
-
+          if (ctrl.categoryItems.isEmpty) {
             return Padding(
-              padding: EdgeInsets.symmetric(horizontal: 5.w),
-              child: GridView.builder(
+              padding: const EdgeInsets.symmetric(vertical: 40),
+              child: Center(
+                child: Text(
+                  'No items found in this category.',
+                  style: GoogleFonts.poppins(color: Colors.white54),
+                ),
+              ),
+            );
+          }
+
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 5.w),
+            child: Obx(
+              () => GridView.builder(
                 shrinkWrap: true,
                 padding: EdgeInsets.zero,
                 physics: const NeverScrollableScrollPhysics(),
@@ -498,13 +483,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
                 itemCount: ctrl.categoryItems.length,
                 itemBuilder: (context, index) {
-                  Logger().i(ctrl.categoryItems[index]);
                   return CategoryItemCard(item: ctrl.categoryItems[index]);
                 },
               ),
-            );
-          },
-        ),
+            ),
+          );
+        }),
       ],
     );
   }

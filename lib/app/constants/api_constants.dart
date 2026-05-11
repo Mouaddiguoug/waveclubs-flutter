@@ -20,7 +20,7 @@ class ApiConstants {
   static const String COURSES = "/courses";
   static const String RECOMMENDATIONS = "/recommendations";
   static const String SPOT = "/spot";
-  static const String BOOKING = "/booking";
+  static const String BOOKINGS = "/bookings";
   static const String EQUIPMENT = "/equipment";
   static const String RENTAL = "/rental";
   static const String WALLET = "/wallet";

@@ -1,6 +1,10 @@
 import 'package:get/get.dart';
 
 import '../modules/auth/views/login_screen.dart';
+import '../modules/edit_profile/bindings/edit_profile_binding.dart';
+import '../modules/edit_profile/views/edit_profile_view.dart';
+import '../modules/home/bindings/home_binding.dart';
+import '../modules/home/views/home_view.dart';
 import '../modules/onboarding/bindings/onboarding_binding.dart';
 import '../modules/onboarding/views/location/location_screen.dart';
 import '../modules/onboarding/views/preferences/preferences_screen.dart';
@@ -8,7 +12,6 @@ import '../modules/onboarding/views/recommendation/recommendation_screen.dart';
 import '../modules/onboarding/views/signup/signup_screen.dart';
 import '../modules/onboarding/views/skill/skill_screen.dart';
 import '../modules/onboarding/views/welcome/welcome_screen.dart';
-import '../widgets/bottom_bar.dart';
 
 part 'app_routes.dart';
 
@@ -61,8 +64,14 @@ class AppPages {
     ),
     GetPage(
       name: Routes.HOME,
-      page: () => const BottomBarScreen(),
+      page: () => const HomeView(),
+      binding: HomeBinding(),
       transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: _Paths.EDIT_PROFILE,
+      page: () => const EditProfileView(),
+      binding: EditProfileBinding(),
     ),
   ];
 }

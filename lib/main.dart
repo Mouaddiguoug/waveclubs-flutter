@@ -5,6 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
+import 'app/data/services/data_service.dart';
 import 'app/routes/app_pages.dart';
 import 'firebase_options.dart';
 
@@ -21,6 +22,7 @@ void main() async {
     debugPrint('[Firebase] Init skipped: $e');
   }
   Get.put(AuthService());
+  Get.put(DataService());
 
   runApp(const WaveClubsApp());
 }
