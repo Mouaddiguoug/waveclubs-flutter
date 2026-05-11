@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
 import 'package:waveclubs_flutter/app/modules/home/controllers/home_controller.dart';
+import 'package:waveclubs_flutter/app/widgets/header.dart';
 
 import '../../../../data/models/booking.dart';
 
@@ -32,28 +33,13 @@ class BookingsView extends GetView<HomeController> {
   }
 
   Widget _buildHeader() {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(6.w, 3.h, 6.w, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'My Bookings',
-            style: GoogleFonts.poppins(
-              color: Colors.white,
-              fontSize: 22.sp,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          SizedBox(height: 0.4.h),
-          Obx(() => Text(
-            '${controller.allBookings.length} total reservation${controller.allBookings.length == 1 ? '' : 's'}',
-            style: GoogleFonts.poppins(
-              color: Colors.white38,
-              fontSize: 12.sp,
-            ),
-          )),
-        ],
+    return Header(
+      title: 'My Bookings',
+      subtitle: Obx(
+        () => Text(
+          '${controller.allBookings.length} total reservation${controller.allBookings.length == 1 ? '' : 's'}',
+          style: GoogleFonts.poppins(color: Colors.white38, fontSize: 14.sp),
+        ),
       ),
     );
   }
@@ -95,19 +81,10 @@ class BookingsView extends GetView<HomeController> {
                           color: isSelected
                               ? const Color(0xFF051923)
                               : Colors.white54,
-                          fontSize: 11.sp,
+                          fontSize: 15.sp,
                           fontWeight: isSelected
                               ? FontWeight.w700
                               : FontWeight.w400,
-                        ),
-                      ),
-                      Text(
-                        '${f.$3}',
-                        style: GoogleFonts.poppins(
-                          color: isSelected
-                              ? const Color(0xFF051923).withOpacity(0.6)
-                              : Colors.white24,
-                          fontSize: 9.sp,
                         ),
                       ),
                     ],
@@ -151,34 +128,41 @@ class BookingsView extends GetView<HomeController> {
   }
 
   Widget _buildEmptyState() {
-    return Obx(() => Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Ionicons.calendar_outline,
-              color: Colors.white12, size: 64),
-          SizedBox(height: 2.h),
-          Text(
-            controller.selectedFilter.value == 'upcoming'
-                ? 'No upcoming bookings'
-                : controller.selectedFilter.value == 'past'
-                ? 'No past bookings'
-                : 'No bookings yet',
-            style: GoogleFonts.poppins(
-              color: Colors.white24,
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w600,
+    return Obx(
+      () => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Ionicons.calendar_outline,
+              color: Colors.white12,
+              size: 64,
             ),
-          ),
-          SizedBox(height: 1.h),
-          Text(
-            'Your surf sessions will appear here',
-            style: GoogleFonts.poppins(
-                color: Colors.white12, fontSize: 12.sp),
-          ),
-        ],
+            SizedBox(height: 2.h),
+            Text(
+              controller.selectedFilter.value == 'upcoming'
+                  ? 'No upcoming bookings'
+                  : controller.selectedFilter.value == 'past'
+                  ? 'No past bookings'
+                  : 'No bookings yet',
+              style: GoogleFonts.poppins(
+                color: Colors.white24,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(height: 1.h),
+            Text(
+              'Your surf sessions will appear here',
+              style: GoogleFonts.poppins(
+                color: Colors.white12,
+                fontSize: 12.sp,
+              ),
+            ),
+          ],
+        ),
       ),
-    ));
+    );
   }
 }
 
@@ -245,10 +229,7 @@ class _BookingCard extends GetView<HomeController> {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildImageBanner(),
-          _buildDetails(context),
-        ],
+        children: [_buildImageBanner(), _buildDetails(context)],
       ),
     );
   }
@@ -257,28 +238,31 @@ class _BookingCard extends GetView<HomeController> {
     return Stack(
       children: [
         ClipRRect(
-          borderRadius:
-          const BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           child: CachedNetworkImage(
             imageUrl: booking.imageUrl,
             height: 14.h,
             width: double.infinity,
             fit: BoxFit.cover,
             color: _isCancelled ? Colors.black54 : null,
-            colorBlendMode:
-            _isCancelled ? BlendMode.darken : BlendMode.dst,
+            colorBlendMode: _isCancelled ? BlendMode.darken : BlendMode.dst,
             placeholder: (_, __) => Container(
               color: const Color(0xFF051923),
               child: const Center(
                 child: CircularProgressIndicator(
-                    color: Color(0xFF00D4AA), strokeWidth: 1.5),
+                  color: Color(0xFF00D4AA),
+                  strokeWidth: 1.5,
+                ),
               ),
             ),
             errorWidget: (_, __, ___) => Container(
               height: 14.h,
               color: const Color(0xFF051923),
-              child: const Icon(Ionicons.image_outline,
-                  color: Colors.white12, size: 36),
+              child: const Icon(
+                Ionicons.image_outline,
+                color: Colors.white12,
+                size: 36,
+              ),
             ),
           ),
         ),
@@ -298,12 +282,10 @@ class _BookingCard extends GetView<HomeController> {
           top: 10,
           right: 12,
           child: Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: _statusColor.withOpacity(0.15),
-              border:
-              Border.all(color: _statusColor.withOpacity(0.45)),
+              border: Border.all(color: _statusColor.withOpacity(0.45)),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -331,8 +313,7 @@ class _BookingCard extends GetView<HomeController> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: const Color(0xFF00D4AA).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
@@ -340,8 +321,11 @@ class _BookingCard extends GetView<HomeController> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Ionicons.water_outline,
-                        color: Color(0xFF00D4AA), size: 12),
+                    const Icon(
+                      Ionicons.water_outline,
+                      color: Color(0xFF00D4AA),
+                      size: 12,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       'Surf Session',
@@ -363,8 +347,11 @@ class _BookingCard extends GetView<HomeController> {
           if (booking.spot?.name != null)
             Row(
               children: [
-                const Icon(Ionicons.location_outline,
-                    size: 14, color: Colors.white54),
+                const Icon(
+                  Ionicons.location_outline,
+                  size: 14,
+                  color: Colors.white54,
+                ),
                 const SizedBox(width: 5),
                 Text(
                   booking.spot!.name!,
@@ -378,7 +365,9 @@ class _BookingCard extends GetView<HomeController> {
                   const SizedBox(width: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 7, vertical: 2),
+                      horizontal: 7,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.06),
                       borderRadius: BorderRadius.circular(6),
@@ -386,7 +375,9 @@ class _BookingCard extends GetView<HomeController> {
                     child: Text(
                       booking.spot!.type!,
                       style: GoogleFonts.poppins(
-                          color: Colors.white38, fontSize: 9.sp),
+                        color: Colors.white38,
+                        fontSize: 9.sp,
+                      ),
                     ),
                   ),
                 ],
@@ -402,12 +393,14 @@ class _BookingCard extends GetView<HomeController> {
             children: [
               if (booking.formattedSessionDate.isNotEmpty)
                 _infoChip(
-                    icon: Ionicons.calendar_outline,
-                    label: booking.formattedSessionDate),
+                  icon: Ionicons.calendar_outline,
+                  label: booking.formattedSessionDate,
+                ),
               if (booking.session?.timeRange.isNotEmpty ?? false)
                 _infoChip(
-                    icon: Ionicons.time_outline,
-                    label: booking.session!.timeRange),
+                  icon: Ionicons.time_outline,
+                  label: booking.session!.timeRange,
+                ),
             ],
           ),
 
@@ -432,18 +425,20 @@ class _BookingCard extends GetView<HomeController> {
                     SizedBox(width: 2.w),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: _paymentColor.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                            color: _paymentColor.withOpacity(0.3)),
+                          color: _paymentColor.withOpacity(0.3),
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(_paymentIcon,
-                              size: 12, color: _paymentColor),
+                          Icon(_paymentIcon, size: 12, color: _paymentColor),
                           const SizedBox(width: 4),
                           Text(
                             booking.paymentStatus!,
@@ -464,7 +459,9 @@ class _BookingCard extends GetView<HomeController> {
                   onTap: () => _confirmCancel(context),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 7),
+                      horizontal: 14,
+                      vertical: 7,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFF6B6B).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(10),
@@ -489,22 +486,26 @@ class _BookingCard extends GetView<HomeController> {
     );
   }
 
-  Widget _badge(
-      {required IconData icon,
-        required String label,
-        required Color bg}) {
+  Widget _badge({
+    required IconData icon,
+    required String label,
+    required Color bg,
+  }) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-          color: bg, borderRadius: BorderRadius.circular(20)),
+        color: bg,
+        borderRadius: BorderRadius.circular(20),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 12, color: Colors.white54),
           const SizedBox(width: 5),
-          Text(label,
-              style: GoogleFonts.poppins(
-                  color: Colors.white, fontSize: 10.sp)),
+          Text(
+            label,
+            style: GoogleFonts.poppins(color: Colors.white, fontSize: 10.sp),
+          ),
         ],
       ),
     );
@@ -512,8 +513,7 @@ class _BookingCard extends GetView<HomeController> {
 
   Widget _infoChip({required IconData icon, required String label}) {
     return Container(
-      padding:
-      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.05),
         borderRadius: BorderRadius.circular(8),
@@ -523,54 +523,60 @@ class _BookingCard extends GetView<HomeController> {
         children: [
           Icon(icon, size: 12, color: Colors.white38),
           const SizedBox(width: 5),
-          Text(label,
-              style: GoogleFonts.poppins(
-                  color: Colors.white54, fontSize: 10.sp)),
+          Text(
+            label,
+            style: GoogleFonts.poppins(color: Colors.white54, fontSize: 10.sp),
+          ),
         ],
       ),
     );
   }
 
   void _confirmCancel(BuildContext context) {
-    Get.dialog(AlertDialog(
-      backgroundColor: const Color(0xFF0A2A3C),
-      shape:
-      RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: Text('Cancel Booking?',
+    Get.dialog(
+      AlertDialog(
+        backgroundColor: const Color(0xFF0A2A3C),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text(
+          'Cancel Booking?',
           style: GoogleFonts.poppins(
-              color: Colors.white, fontWeight: FontWeight.w600)),
-      content: Text(
-        'Are you sure you want to cancel this session at '
-            '${booking.spot?.name ?? 'this spot'}? This may not be reversible.',
-        style:
-        GoogleFonts.poppins(color: Colors.white54, fontSize: 13),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Get.back(),
-          child: Text('Keep it',
-              style: GoogleFonts.poppins(color: Colors.white54)),
-        ),
-        ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor:
-            const Color(0xFFFF6B6B).withOpacity(0.2),
-            foregroundColor: const Color(0xFFFF6B6B),
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10)),
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
           ),
-          onPressed: () {
-            Get.back();
-            controller.cancelBooking(booking.id);
-          },
-          child: Text('Cancel Booking',
-              style:
-              GoogleFonts.poppins(fontWeight: FontWeight.w600)),
         ),
-      ],
-    ));
+        content: Text(
+          'Are you sure you want to cancel this session at '
+          '${booking.spot?.name ?? 'this spot'}? This may not be reversible.',
+          style: GoogleFonts.poppins(color: Colors.white54, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(
+              'Keep it',
+              style: GoogleFonts.poppins(color: Colors.white54),
+            ),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFFF6B6B).withOpacity(0.2),
+              foregroundColor: const Color(0xFFFF6B6B),
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            onPressed: () {
+              Get.back();
+              controller.cancelBooking(booking.id);
+            },
+            child: Text(
+              'Cancel Booking',
+              style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
-
-
