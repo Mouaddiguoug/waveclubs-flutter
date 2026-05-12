@@ -8,6 +8,8 @@ import 'package:sizer/sizer.dart';
 import 'package:waveclubs_flutter/app/modules/home/controllers/home_controller.dart';
 import 'package:waveclubs_flutter/app/widgets/header.dart';
 
+import '../../../../routes/app_pages.dart';
+
 class ProfileView extends GetView<HomeController> {
   const ProfileView({super.key});
 
@@ -54,43 +56,46 @@ class ProfileView extends GetView<HomeController> {
         color: const Color(0xFF0A2A3C),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Row(
-        children: [
-          _buildAvatar(),
-          SizedBox(width: 4.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Obx(
-                  () => Text(
-                    controller.displayName.isEmpty
-                        ? 'User Name'
-                        : controller.displayName,
-                    style: GoogleFonts.poppins(
-                      color: Colors.white,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
+      child: GestureDetector(
+        onTap: ()=>Get.toNamed(Routes.EDIT_PROFILE),
+        child: Row(
+          children: [
+            _buildAvatar(),
+            SizedBox(width: 4.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Obx(
+                    () => Text(
+                      controller.displayName.isEmpty
+                          ? 'User Name'
+                          : controller.displayName,
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(height: 0.3.h),
-                Obx(
-                  () => Text(
-                    controller.displayUsername.isEmpty
-                        ? '@username'
-                        : controller.displayUsername,
-                    style: GoogleFonts.poppins(
-                      color: Colors.white54,
-                      fontSize: 14.sp,
+                  SizedBox(height: 0.3.h),
+                  Obx(
+                    () => Text(
+                      controller.displayUsername.isEmpty
+                          ? '@username'
+                          : controller.displayUsername,
+                      style: GoogleFonts.poppins(
+                        color: Colors.white54,
+                        fontSize: 14.sp,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const Icon(Ionicons.chevron_forward, color: Colors.white54, size: 20),
-        ],
+            const Icon(Ionicons.chevron_forward, color: Colors.white54, size: 20),
+          ],
+        ),
       ),
     );
   }
