@@ -12,6 +12,8 @@ import '../modules/onboarding/views/recommendation/recommendation_screen.dart';
 import '../modules/onboarding/views/signup/signup_screen.dart';
 import '../modules/onboarding/views/skill/skill_screen.dart';
 import '../modules/onboarding/views/welcome/welcome_screen.dart';
+import '../modules/settings/bindings/settings_binding.dart';
+import '../modules/settings/views/settings_view.dart';
 
 part 'app_routes.dart';
 
@@ -72,6 +74,11 @@ class AppPages {
       name: _Paths.EDIT_PROFILE,
       page: () => const EditProfileView(),
       binding: EditProfileBinding(),
+    ),
+    GetPage(
+      name: _Paths.SETTINGS,
+      page: () => const SettingsView(),
+      binding: SettingsBinding(),
     ),
   ];
 }

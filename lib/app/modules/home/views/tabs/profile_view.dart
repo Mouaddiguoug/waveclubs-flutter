@@ -141,19 +141,11 @@ class ProfileView extends GetView<HomeController> {
 
   Widget _buildFirstGroup() {
     return _buildGroupCard([
-      _SettingsItem(
-        icon: Ionicons.notifications_outline,
-        title: 'Pause notifications',
-        trailing: CupertinoSwitch(
-          value: true,
-          activeColor: const Color(0xFFD4FF00),
-          onChanged: (val) {},
-        ),
-      ),
+
       _SettingsItem(
         icon: Ionicons.options_outline,
         title: 'General settings',
-        onTap: () => _comingSoon('General settings'),
+        onTap: () => Get.toNamed(Routes.SETTINGS),
       ),
     ]);
   }
@@ -161,20 +153,36 @@ class ProfileView extends GetView<HomeController> {
   Widget _buildSecondGroup() {
     return _buildGroupCard([
       _SettingsItem(
-        icon: Ionicons.language_outline,
-        title: 'Language',
-        onTap: () => _comingSoon('Language'),
+        icon: Ionicons.location_outline,
+        title: 'My Clubs & Spots',
+        onTap: () => _comingSoon('My Clubs & Spots'),
       ),
       _SettingsItem(
         icon: Ionicons.people_outline,
         title: 'My Contacts',
         onTap: () => _comingSoon('My Contacts'),
       ),
+      _SettingsItem(
+        icon: Ionicons.share_social_outline, // NEW
+        title: 'Invite Friends',
+        onTap: () => _comingSoon('Invite Friends'),
+      ),
+
     ]);
   }
 
   Widget _buildThirdGroup() {
     return _buildGroupCard([
+      _SettingsItem(
+        icon: Ionicons.star_outline,
+        title: 'Rate WaveClubs',
+        onTap: () => _comingSoon('Rate WaveClubs'),
+      ),
+      _SettingsItem(
+        icon: Ionicons.chatbubble_ellipses_outline,
+        title: 'Contact Support',
+        onTap: () => _comingSoon('Contact Support'),
+      ),
       _SettingsItem(
         icon: Ionicons.help_circle_outline,
         title: 'FAQ',
@@ -184,6 +192,11 @@ class ProfileView extends GetView<HomeController> {
         icon: Ionicons.information_circle_outline,
         title: 'Terms of service',
         onTap: () => _comingSoon('Terms of service'),
+      ),
+      _SettingsItem(
+        icon: Ionicons.lock_closed_outline, // NEW
+        title: 'Privacy Policy',
+        onTap: () => _comingSoon('Privacy Policy'),
       ),
       _SettingsItem(
         icon: Ionicons.shield_checkmark_outline,
