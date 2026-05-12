@@ -15,15 +15,19 @@ class ProfileView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF051923),
-      body: SafeArea(
+    return SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(vertical: 2.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Header(title: 'Settings'),
+              Header(
+                title: 'Profile',
+                subtitle: Text(
+                  'Manage your account, preferences and wave activity.',
+                  style: GoogleFonts.poppins(color: Colors.white38, fontSize: 14.sp),
+                ),
+
+              ),
               SizedBox(height: 2.h),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6.w),
@@ -45,8 +49,7 @@ class ProfileView extends GetView<HomeController> {
             ],
           ),
         ),
-      ),
-    );
+      );
   }
 
   Widget _buildProfileCard() {
