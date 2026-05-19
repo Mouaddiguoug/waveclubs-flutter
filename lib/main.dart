@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
@@ -11,8 +10,7 @@ import 'app/routes/app_pages.dart';
 import 'firebase_options.dart';
 
 void main() async {
-  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
 
   try {
@@ -33,13 +31,11 @@ class WaveClubsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AuthService authService = Get.find();
     return Sizer(
       builder: (context, orientation, deviceType) {
         return GetMaterialApp(
           title: 'WaveClubs',
           initialRoute: AppPages.INITIAL,
-          onReady: authService.initApp,
           getPages: AppPages.routes,
           debugShowCheckedModeBanner: false,
           theme: ThemeData(

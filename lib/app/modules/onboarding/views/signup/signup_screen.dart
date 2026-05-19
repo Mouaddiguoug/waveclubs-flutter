@@ -19,7 +19,7 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
-  AuthService authService=Get.find();
+  AuthService authService = Get.find();
   final _nameController = TextEditingController();
   final _userNameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -97,27 +97,27 @@ class _SignupScreenState extends State<SignupScreen> {
           controller: controller,
           obscureText: obscure,
           keyboardType: keyboardType,
-          style: GoogleFonts.poppins(color: Colors.white, fontSize: 13.sp),
+          style: GoogleFonts.poppins(color: AppColors.white, fontSize: 13.sp),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: GoogleFonts.poppins(
-              color: Colors.white38,
+              color: AppColors.textMuted,
               fontSize: 13.sp,
             ),
-            prefixIcon: Icon(icon, color: Colors.white38, size: 20),
+            prefixIcon: Icon(icon, color: AppColors.textMuted, size: 20),
             suffixIcon: suffix,
             filled: true,
-            fillColor: Colors.white.withValues(alpha: 0.06),
+            fillColor: AppColors.bgInput,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide(
-                color: Colors.white.withValues(alpha: 0.1),
+                color: AppColors.white.withValues(alpha: 0.1),
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide(
-                color: Colors.white.withValues(alpha: 0.1),
+                color: AppColors.white.withValues(alpha: 0.1),
               ),
             ),
             focusedBorder: OutlineInputBorder(
@@ -140,21 +140,9 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.bgSecondary,
+      backgroundColor: AppColors.bgPrimary,
       body: Stack(
         children: [
-          // Background gradients
-          Positioned(
-            top: 2.h,
-            left: 0,
-            child: Image.asset(AssetsRes.COLOR_SHARP_LEFT, width: 100.w),
-          ),
-          Positioned(
-            top: 0.h,
-            right: 0,
-            child: Image.asset(AssetsRes.COLOR_SHARP_RIGHT, width: 100.w),
-          ),
-
           // Main content
           SafeArea(
             child: SingleChildScrollView(
@@ -172,7 +160,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     child: RichText(
                       text: TextSpan(
                         style: GoogleFonts.poppins(
-                          color: Colors.white,
+                          color: AppColors.white,
                           fontSize: 25.sp,
                           fontWeight: FontWeight.w700,
                           height: 1.25,
@@ -183,7 +171,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           TextSpan(
                             text: "Waveclubs",
                             style: GoogleFonts.poppins(
-                              color: Colors.white,
+                              color: AppColors.white,
                               fontSize: 25.sp,
                               fontWeight: FontWeight.w700,
                               height: 1.25,
@@ -200,7 +188,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     child: Text(
                       "Create an account to book\nsessions instantly.",
                       style: GoogleFonts.poppins(
-                        color: Colors.white54,
+                        color: AppColors.textSecondary,
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w400,
                         height: 1.5,
@@ -243,7 +231,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               _obscurePassword
                                   ? Ionicons.eye_off_outline
                                   : Ionicons.eye_outline,
-                              color: Colors.white38,
+                              color: AppColors.textMuted,
                               size: 20,
                             ),
                           ),
@@ -267,7 +255,8 @@ class _SignupScreenState extends State<SignupScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.accentBlue,
                             foregroundColor: AppColors.bgSecondary,
-                            disabledBackgroundColor: AppColors.accentGreen.withValues(alpha: 0.5),
+                            disabledBackgroundColor: AppColors.accentGreen
+                                .withValues(alpha: 0.5),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
@@ -301,7 +290,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     children: [
                       Expanded(
                         child: Divider(
-                          color: Colors.white.withValues(alpha: 0.15),
+                          color: AppColors.white.withValues(alpha: 0.15),
                         ),
                       ),
                       Padding(
@@ -309,14 +298,14 @@ class _SignupScreenState extends State<SignupScreen> {
                         child: Text(
                           "or",
                           style: GoogleFonts.poppins(
-                            color: Colors.white38,
+                            color: AppColors.textMuted,
                             fontSize: 14.sp,
                           ),
                         ),
                       ),
                       Expanded(
                         child: Divider(
-                          color: Colors.white.withValues(alpha: 0.15),
+                          color: AppColors.white.withValues(alpha: 0.15),
                         ),
                       ),
                     ],
@@ -331,14 +320,14 @@ class _SignupScreenState extends State<SignupScreen> {
                         _buildSocialBtn(
                           "Continue with Apple",
                           Ionicons.logo_apple,
-                          Colors.white,
+                          AppColors.white,
                           AppColors.bgSecondary,
                           onPressed: () => authService.signInWithApple(),
                         ),
                         _buildSocialBtn(
                           "Continue with Google",
                           Ionicons.logo_google,
-                          Colors.white,
+                          AppColors.white,
                           AppColors.bgSecondary,
                           onPressed: () => authService.signInWithGoogle(),
                         ),
@@ -375,7 +364,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       child: RichText(
                         text: TextSpan(
                           style: GoogleFonts.poppins(
-                            color: Colors.white38,
+                            color: AppColors.textMuted,
                             fontSize: 14.sp,
                           ),
                           children: [
@@ -402,7 +391,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       "By continuing, you agree to our Terms of Service\nand Privacy Policy.",
                       textAlign: TextAlign.center,
                       style: GoogleFonts.poppins(
-                        color: Colors.white24,
+                        color: AppColors.textMuted,
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w400,
                         height: 1.5,
@@ -437,7 +426,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       child: Center(
                         child: Icon(
                           Icons.arrow_back_ios_new_rounded,
-                          color: Colors.white,
+                          color: AppColors.white,
                           size: 16,
                         ),
                       ),
@@ -453,7 +442,7 @@ class _SignupScreenState extends State<SignupScreen> {
               return const SizedBox.shrink();
             }
             return Container(
-              color: Colors.black38,
+              color: AppColors.bgPrimary.withValues(alpha: 0.38),
               child: const Center(
                 child: CircularProgressIndicator(color: AppColors.accentGreen),
               ),
@@ -471,8 +460,7 @@ class _SignupScreenState extends State<SignupScreen> {
     final password = _passwordController.text;
 
     if (name.length < 2) {
-      authService.errorMessage.value =
-          'Name must be at least 2 characters.';
+      authService.errorMessage.value = 'Name must be at least 2 characters.';
       return;
     }
     if (userName.length < 3) {

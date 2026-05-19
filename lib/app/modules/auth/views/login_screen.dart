@@ -7,6 +7,7 @@ import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
 import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
+import 'package:waveclubs_flutter/app/routes/app_pages.dart';
 import '../../../../res/assets_res.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -17,7 +18,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
- AuthService authService=Get.find();
+  AuthService authService = Get.find();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
@@ -45,27 +46,27 @@ class _LoginScreenState extends State<LoginScreen> {
           controller: controller,
           obscureText: obscure,
           keyboardType: keyboardType,
-          style: GoogleFonts.poppins(color: Colors.white, fontSize: 13.sp),
+          style: GoogleFonts.poppins(color: AppColors.white, fontSize: 13.sp),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: GoogleFonts.poppins(
-              color: Colors.white38,
+              color: AppColors.textMuted,
               fontSize: 13.sp,
             ),
-            prefixIcon: Icon(icon, color: Colors.white38, size: 20),
+            prefixIcon: Icon(icon, color: AppColors.textMuted, size: 20),
             suffixIcon: suffix,
             filled: true,
-            fillColor: Colors.white.withValues(alpha: 0.06),
+            fillColor: AppColors.bgInput,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide(
-                color: Colors.white.withValues(alpha: 0.1),
+                color: AppColors.white.withValues(alpha: 0.1),
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide(
-                color: Colors.white.withValues(alpha: 0.1),
+                color: AppColors.white.withValues(alpha: 0.1),
               ),
             ),
             focusedBorder: OutlineInputBorder(
@@ -134,21 +135,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.bgSecondary,
+      backgroundColor: AppColors.bgPrimary,
       body: Stack(
         children: [
-          // Background gradients
-          Positioned(
-            top: 2.h,
-            left: 0,
-            child: Image.asset(AssetsRes.COLOR_SHARP_LEFT, width: 100.w),
-          ),
-          Positioned(
-            top: 0.h,
-            right: 0,
-            child: Image.asset(AssetsRes.COLOR_SHARP_RIGHT, width: 100.w),
-          ),
-
           // Main content
           SafeArea(
             child: SingleChildScrollView(
@@ -156,7 +145,9 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 8.h),
+                  Navigator.of(context).canPop()
+                      ? SizedBox(height: 8.h)
+                      : SizedBox(height: 3.h),
 
                   // Title
                   Padding(
@@ -164,7 +155,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: RichText(
                       text: TextSpan(
                         style: GoogleFonts.poppins(
-                          color: Colors.white,
+                          color: AppColors.white,
                           fontSize: 25.sp,
                           fontWeight: FontWeight.w700,
                           height: 1.25,
@@ -175,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextSpan(
                             text: "Back",
                             style: GoogleFonts.poppins(
-                              color: Colors.white,
+                              color: AppColors.white,
                               fontSize: 25.sp,
                               fontWeight: FontWeight.w700,
                               height: 1.25,
@@ -192,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Text(
                       "Sign in to continue your\nsurf journey.",
                       style: GoogleFonts.poppins(
-                        color: Colors.white54,
+                        color: AppColors.textSecondary,
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w400,
                         height: 1.5,
@@ -225,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               _obscurePassword
                                   ? Ionicons.eye_off_outline
                                   : Ionicons.eye_outline,
-                              color: Colors.white38,
+                              color: AppColors.textMuted,
                               size: 20,
                             ),
                           ),
@@ -269,7 +260,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.accentGreen,
                             foregroundColor: AppColors.bgSecondary,
-                            disabledBackgroundColor: AppColors.accentGreen.withValues(alpha: 0.5),
+                            disabledBackgroundColor: AppColors.accentGreen
+                                .withValues(alpha: 0.5),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
@@ -303,7 +295,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Expanded(
                         child: Divider(
-                          color: Colors.white.withValues(alpha: 0.15),
+                          color: AppColors.white.withValues(alpha: 0.15),
                         ),
                       ),
                       Padding(
@@ -311,14 +303,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(
                           "or",
                           style: GoogleFonts.poppins(
-                            color: Colors.white38,
+                            color: AppColors.textMuted,
                             fontSize: 13.sp,
                           ),
                         ),
                       ),
                       Expanded(
                         child: Divider(
-                          color: Colors.white.withValues(alpha: 0.15),
+                          color: AppColors.white.withValues(alpha: 0.15),
                         ),
                       ),
                     ],
@@ -332,14 +324,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         _buildSocialBtn(
                           "Continue with Apple",
                           Ionicons.logo_apple,
-                          Colors.white,
+                          AppColors.white,
                           AppColors.bgSecondary,
                           onPressed: () => authService.signInWithApple(),
                         ),
                         _buildSocialBtn(
                           "Continue with Google",
                           Ionicons.logo_google,
-                          Colors.white,
+                          AppColors.white,
                           AppColors.bgSecondary,
                           onPressed: () => authService.signInWithGoogle(),
                         ),
@@ -352,11 +344,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Sign up link
                   Center(
                     child: GestureDetector(
-                      onTap: () => Get.back(),
+                      onTap: () => Get.toNamed(Routes.ONBOARDING_SIGNUP),
                       child: RichText(
                         text: TextSpan(
                           style: GoogleFonts.poppins(
-                            color: Colors.white38,
+                            color: AppColors.textMuted,
                             fontSize: 14.sp,
                           ),
                           children: [
@@ -381,35 +373,36 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
 
-          // Back button
-          Positioned(
-            top: 6.h,
-            left: 4.w,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20.sp),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-                child: GestureDetector(
-                  onTap: () => Get.back(),
-                  child: Container(
-                    width: 30.sp,
-                    height: 30.sp,
-                    decoration: BoxDecoration(
-                      color: AppColors.bgSecondary.withValues(alpha: .7),
-                      borderRadius: BorderRadius.circular(20.sp),
-                    ),
-                    child: Center(
-                      child: Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        color: Colors.white,
-                        size: 16,
+          // Back button — only show if there's a route to go back to
+          if (Navigator.of(context).canPop())
+            Positioned(
+              top: 6.h,
+              left: 4.w,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20.sp),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                  child: GestureDetector(
+                    onTap: () => Get.back(),
+                    child: Container(
+                      width: 30.sp,
+                      height: 30.sp,
+                      decoration: BoxDecoration(
+                        color: AppColors.bgSecondary.withValues(alpha: .7),
+                        borderRadius: BorderRadius.circular(20.sp),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.arrow_back_ios_new_rounded,
+                          color: AppColors.white,
+                          size: 16,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
 
           // Loading overlay
           Obx(() {
@@ -417,7 +410,7 @@ class _LoginScreenState extends State<LoginScreen> {
               return const SizedBox.shrink();
             }
             return Container(
-              color: Colors.black38,
+              color: AppColors.bgPrimary.withValues(alpha: 0.38),
               child: const Center(
                 child: CircularProgressIndicator(color: AppColors.accentGreen),
               ),

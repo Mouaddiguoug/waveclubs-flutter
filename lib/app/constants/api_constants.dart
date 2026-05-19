@@ -8,7 +8,7 @@ class ApiConstants {
     if (Platform.isAndroid) {
       return "https://api.waveclubs.com"; //"http://10.0.2.2:3000";
     } else {
-      return "https://670f-105-158-229-213.ngrok-free.app";
+      return "https://api.waveclubs.com";
     }
   }
 
@@ -16,7 +16,7 @@ class ApiConstants {
     if (Platform.isAndroid) {
       return "wss://api.waveclubs.com"; // "ws://10.0.2.2:3000" for local Android
     } else {
-      return "wss://670f-105-158-229-213.ngrok-free.app";
+      return "wss://api.waveclubs.com";
     }
   }
 
