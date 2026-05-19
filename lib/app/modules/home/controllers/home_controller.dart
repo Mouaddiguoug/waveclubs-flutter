@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ionicons/ionicons.dart';
 
+import '../../../constants/constant_colors.dart';
 import '../../../data/models/booking.dart';
 import '../../../data/providers/bookings_provider.dart';
 import '../../../data/services/auth_service.dart';
@@ -58,15 +59,15 @@ class HomeController extends GetxController {
   Color get skillColor {
     switch (skillLevel.toLowerCase()) {
       case 'beginner':
-        return const Color(0xFF4FC3F7);
+        return AppColors.accentBlue;
       case 'intermediate':
-        return const Color(0xFFFFB347);
+        return AppColors.accentAmber;
       case 'advanced':
-        return const Color(0xFF00D4AA);
+        return AppColors.accentGreen;
       case 'expert':
-        return const Color(0xFFFF6B6B);
+        return AppColors.accentSoftRed;
       default:
-        return const Color(0xFF4FC3F7);
+        return AppColors.accentBlue;
     }
   }
 
@@ -99,7 +100,7 @@ class HomeController extends GetxController {
   void showSignOutDialog() {
     Get.dialog(
       AlertDialog(
-        backgroundColor: const Color(0xFF0A2A3C),
+        backgroundColor: AppColors.bgCard,
         shape:
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
@@ -126,8 +127,8 @@ class HomeController extends GetxController {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF6B6B).withOpacity(0.2),
-              foregroundColor: const Color(0xFFFF6B6B),
+              backgroundColor: AppColors.accentSoftRed.withOpacity(0.2),
+              foregroundColor: AppColors.accentSoftRed,
               elevation: 0,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10)),
@@ -173,8 +174,8 @@ class HomeController extends GetxController {
         'Booking Cancelled',
         'Your booking has been cancelled.',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF0A2A3C),
-        colorText: const Color(0xFF00D4AA),
+        backgroundColor: AppColors.bgCard,
+        colorText: AppColors.accentGreen,
       );
     }
   }

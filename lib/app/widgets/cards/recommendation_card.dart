@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/data/models/recommendation_item.dart';
 import '../../data/providers/recommendations_provider.dart';
 import 'package:intl/intl.dart';
@@ -50,7 +51,7 @@ class RecommendationCard extends StatelessWidget {
       margin: const EdgeInsets.only(right: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: const Color(0xFF051923),
+        color: AppColors.bgSecondary,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.1),
@@ -70,7 +71,7 @@ class RecommendationCard extends StatelessWidget {
               height: double.infinity,
               fit: BoxFit.cover,
               errorWidget: (context, url, error) => Container(
-                color: const Color(0xFF0A2A3C),
+                color: AppColors.bgCard,
                 child: const Icon(Icons.waves, color: Colors.white54, size: 40),
               ),
             ),
@@ -85,8 +86,8 @@ class RecommendationCard extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [
                   Colors.transparent,
-                  const Color(0xFF051923).withOpacity(0.8),
-                  const Color(0xFF051923),
+                  AppColors.bgSecondary.withOpacity(0.8),
+                  AppColors.bgSecondary,
                 ],
                 stops: const [0.4, 0.8, 1.0],
               ),
@@ -107,13 +108,13 @@ class RecommendationCard extends StatelessWidget {
                     _buildBadge(
                       text: isCourse ? 'Lesson' : 'Session',
                       color: isCourse
-                          ? const Color(0xFF00D4AA)
-                          : const Color(0xFF0096FF),
+                          ? AppColors.accentGreen
+                          : AppColors.accentBlue,
                     ),
                     if (!isCourse && item.matchScore >= 80)
                       _buildBadge(
                         text: '${item.matchScore}% Match',
-                        color: Colors.orange,
+                        color: AppColors.accentOrange,
                         icon: Icons.local_fire_department,
                       ),
                   ],

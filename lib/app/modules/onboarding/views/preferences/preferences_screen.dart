@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/res/assets_res.dart';
 
 import '../../../../widgets/default_button.dart';
@@ -82,7 +83,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Stack(
         children: [
           Positioned(
@@ -115,7 +116,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                       TextSpan(
                         text: "Preferences",
                         style: GoogleFonts.poppins(
-                          color: const Color(0xFF00D4AA),
+                          color: AppColors.accentGreen,
                           fontSize: 25.sp,
                           fontWeight: FontWeight.w700,
                           height: 1.25,
@@ -217,7 +218,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     );
                   },
                   background: Colors.white,
-                  textColor: const Color(0xFF051923),
+                  textColor: AppColors.bgSecondary,
                   width: 85.w,
                   height: 6.h,
                   borderRadius: BorderRadius.circular(16),
@@ -256,7 +257,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     width: 30.sp,
                     height: 30.sp,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF051923).withValues(alpha: .7),
+                      color: AppColors.bgSecondary.withValues(alpha: .7),
                       borderRadius: BorderRadius.circular(20.sp),
                     ),
                     child: Center(

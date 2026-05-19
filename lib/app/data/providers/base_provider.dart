@@ -9,6 +9,7 @@ import 'package:logger/logger.dart';
 import 'package:waveclubs_flutter/app/routes/app_pages.dart';
 
 import '../../constants/api_constants.dart';
+import '../../constants/constant_colors.dart';
 
 /// Base provider with Dio interceptors for:
 /// - Automatic JWT injection on authenticated requests
@@ -266,12 +267,12 @@ abstract class BaseProvider {
           duration: const Duration(seconds: 3),
           margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
           borderRadius: 16,
-          backgroundColor: const Color(0xFF0A2A3C).withValues(alpha: 0.95),
+          backgroundColor: AppColors.bgCard.withValues(alpha: 0.95),
           snackStyle: SnackStyle.FLOATING,
           titleText: Text(
             'Error',
             style: GoogleFonts.poppins(
-              color: Colors.redAccent,
+              color: AppColors.accentSoftRed,
               fontWeight: FontWeight.w600,
               fontSize: 13,
             ),

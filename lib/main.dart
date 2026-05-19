@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
 import 'app/data/services/data_service.dart';
 import 'app/routes/app_pages.dart';
@@ -43,7 +44,7 @@ class WaveClubsApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
-              seedColor: const Color(0xFF1F9D6A),
+              seedColor: AppColors.accentGreen,
               brightness: Brightness.dark,
             ),
             useMaterial3: true,

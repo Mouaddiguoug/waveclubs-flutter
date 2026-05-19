@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:logger/logger.dart';
@@ -161,8 +162,8 @@ class EditProfileController extends GetxController {
         'Profile Updated',
         'Your changes have been saved.',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF0A2A3C),
-        colorText: const Color(0xFF00D4AA),
+        backgroundColor: AppColors.bgCard,
+        colorText: AppColors.accentGreen,
         duration: const Duration(seconds: 2),
       );
     } catch (e) {
@@ -175,15 +176,15 @@ class EditProfileController extends GetxController {
   Color skillColor(String level) {
     switch (level.toLowerCase()) {
       case 'beginner':
-        return const Color(0xFF4FC3F7);
+        return AppColors.accentBlue;
       case 'intermediate':
-        return const Color(0xFFFFB347);
+        return AppColors.accentAmber;
       case 'advanced':
-        return const Color(0xFF00D4AA);
+        return AppColors.accentGreen;
       case 'expert':
-        return const Color(0xFFFF6B6B);
+        return AppColors.accentSoftRed;
       default:
-        return const Color(0xFF4FC3F7);
+        return AppColors.accentBlue;
     }
   }
 

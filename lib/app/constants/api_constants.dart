@@ -8,9 +8,19 @@ class ApiConstants {
     if (Platform.isAndroid) {
       return "https://api.waveclubs.com"; //"http://10.0.2.2:3000";
     } else {
-      return "https://api.waveclubs.com";
+      return "https://670f-105-158-229-213.ngrok-free.app";
     }
   }
+
+  static String get WS_BASE_URL {
+    if (Platform.isAndroid) {
+      return "wss://api.waveclubs.com"; // "ws://10.0.2.2:3000" for local Android
+    } else {
+      return "wss://670f-105-158-229-213.ngrok-free.app";
+    }
+  }
+
+  static const String EXPLORE_CHAT_WS = "/explore-chat/ws";
 
   // Endpoints matching the Elysia backend architecture
   static const String AUTH = "/auth";

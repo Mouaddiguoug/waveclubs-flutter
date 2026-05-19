@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/modules/home/controllers/home_controller.dart';
 import 'package:waveclubs_flutter/app/widgets/header.dart';
 
@@ -56,7 +57,7 @@ class ProfileView extends GetView<HomeController> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.5.h),
       decoration: BoxDecoration(
-        color: const Color(0xFF0A2A3C),
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(20),
       ),
       child: GestureDetector(
@@ -111,7 +112,7 @@ class ProfileView extends GetView<HomeController> {
         height: 60,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: const Color(0xFF00D4AA).withOpacity(0.2),
+          color: AppColors.accentGreen.withOpacity(0.2),
         ),
         child: ClipOval(
           child: avatarUrl != null && avatarUrl.isNotEmpty
@@ -134,7 +135,7 @@ class ProfileView extends GetView<HomeController> {
             ? controller.displayName[0].toUpperCase()
             : 'S',
         style: GoogleFonts.poppins(
-          color: const Color(0xFF00D4AA),
+          color: AppColors.accentGreen,
           fontSize: 18.sp,
           fontWeight: FontWeight.w700,
         ),
@@ -212,7 +213,7 @@ class ProfileView extends GetView<HomeController> {
   Widget _buildGroupCard(List<_SettingsItem> items) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF0A2A3C),
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -284,14 +285,14 @@ class ProfileView extends GetView<HomeController> {
           children: [
             const Icon(
               Ionicons.log_out_outline,
-              color: Color(0xFFD32F2F),
+              color: AppColors.accentRed,
               size: 22,
             ),
             SizedBox(width: 2.w),
             Text(
               'Log Out',
               style: GoogleFonts.poppins(
-                color: const Color(0xFFD32F2F),
+                color: AppColors.accentRed,
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
               ),
@@ -307,7 +308,7 @@ class ProfileView extends GetView<HomeController> {
       feature,
       'Coming soon!',
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: const Color(0xFF0A2A3C),
+      backgroundColor: AppColors.bgCard,
       colorText: Colors.white70,
       duration: const Duration(seconds: 2),
     );

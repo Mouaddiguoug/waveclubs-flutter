@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:logger/logger.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/data/models/recommendation_item.dart';
 import '../../data/providers/recommendations_provider.dart';
 import 'package:intl/intl.dart';
@@ -39,7 +40,7 @@ class CategoryItemCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        color: const Color(0xFF0A2A3C),
+        color: AppColors.bgCard,
         border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
         boxShadow: [
           BoxShadow(
@@ -65,7 +66,7 @@ class CategoryItemCard extends StatelessWidget {
                 width: double.infinity,
                 fit: BoxFit.cover,
                 errorWidget: (context, url, error) => Container(
-                  color: const Color(0xFF051923),
+                  color: AppColors.bgSecondary,
                   child: const Icon(
                     Icons.waves,
                     color: Colors.white54,
@@ -125,7 +126,7 @@ class CategoryItemCard extends StatelessWidget {
                       Text(
                         orgName,
                         style: GoogleFonts.poppins(
-                          color: const Color(0xFF00D4AA),
+                          color: AppColors.accentGreen,
                           fontSize: 10,
                           fontWeight: FontWeight.w500,
                         ),

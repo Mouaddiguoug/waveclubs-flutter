@@ -9,6 +9,7 @@ import 'package:logger/logger.dart';
 import 'package:sizer/sizer.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/routes/app_pages.dart';
 import 'package:waveclubs_flutter/res/assets_res.dart';
 
@@ -51,7 +52,7 @@ class LocationScreen extends GetView<OnboardingController> {
         "Location Error",
         "Make sure location services are enabled.",
         colorText: Colors.white,
-        backgroundColor: Colors.redAccent,
+        backgroundColor: AppColors.accentSoftRed,
       );
     } finally {
       controller.isLoadingLocation.value = false;
@@ -81,7 +82,7 @@ class LocationScreen extends GetView<OnboardingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -122,9 +123,7 @@ class LocationScreen extends GetView<OnboardingController> {
                               width: 30.sp,
                               height: 30.sp,
                               decoration: BoxDecoration(
-                                color: const Color(
-                                  0xFF051923,
-                                ).withValues(alpha: .7),
+                                color: AppColors.bgSecondary.withValues(alpha: .7),
                                 borderRadius: BorderRadius.circular(20.sp),
                               ),
                               child: Center(
@@ -151,8 +150,8 @@ class LocationScreen extends GetView<OnboardingController> {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            const Color(0xFF050814).withValues(alpha: 0),
-                            const Color(0xFF051923),
+                            AppColors.bgPrimary.withValues(alpha: 0),
+                            AppColors.bgSecondary,
                           ],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
@@ -205,7 +204,7 @@ class LocationScreen extends GetView<OnboardingController> {
                           text: "ALLOW LOCATION",
                           onPress: _requestLocation,
                           background: Colors.white,
-                          textColor: const Color(0xFF051923),
+                          textColor: AppColors.bgSecondary,
                           width: 85.w,
                           height: 6.h,
                           borderRadius: BorderRadius.circular(16),

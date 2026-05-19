@@ -8,6 +8,7 @@ import 'package:waveclubs_flutter/app/modules/home/views/tabs/bookings_view.dart
 import 'package:waveclubs_flutter/app/modules/home/views/tabs/for_you_view.dart';
 import 'package:waveclubs_flutter/app/modules/home/views/tabs/profile_view.dart';
 
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'tabs/explore_view.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -28,14 +29,14 @@ class HomeView extends GetView<HomeController> {
           children: [
             Obx(()=>Icon(
               controller.tabIndex.value==index ? item.activeIcon : item.icon,
-              color: controller.tabIndex.value==index ? const Color(0xFF00D4AA) : Colors.white38,
+              color: controller.tabIndex.value==index ? AppColors.accentGreen : Colors.white38,
               size: 26,
             )),
             SizedBox(height: 0.5.h),
             Obx(()=>Text(
               item.label,
               style: GoogleFonts.poppins(
-                color: controller.tabIndex.value==index ? const Color(0xFF00D4AA) : Colors.white38,
+                color: controller.tabIndex.value==index ? AppColors.accentGreen : Colors.white38,
                 fontSize: 12.sp,
                 fontWeight: controller.tabIndex.value==index ? FontWeight.w600 : FontWeight.w400,
               ),
@@ -49,7 +50,7 @@ class HomeView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: BottomBar(
         layout: BottomBarLayout(
           width: 90.w,
@@ -61,7 +62,7 @@ class HomeView extends GetView<HomeController> {
         ),
         theme: BottomBarThemeData(
           barDecoration: BoxDecoration(
-            color: const Color(0xFF0A2A3C),
+            color: AppColors.bgCard,
             borderRadius: BorderRadius.circular(20),
           ),
         ),

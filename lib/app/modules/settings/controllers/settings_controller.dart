@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 
 
 
@@ -126,7 +127,7 @@ import '../../../data/services/auth_service.dart';class SettingsController exten
   void showDeleteAccountDialog() {
     Get.dialog(
       AlertDialog(
-        backgroundColor: const Color(0xFF0A2A3C),
+        backgroundColor: AppColors.bgCard,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'Delete Account',
@@ -148,8 +149,8 @@ import '../../../data/services/auth_service.dart';class SettingsController exten
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF6B6B).withOpacity(0.2),
-              foregroundColor: const Color(0xFFFF6B6B),
+              backgroundColor: AppColors.accentSoftRed.withOpacity(0.2),
+              foregroundColor: AppColors.accentSoftRed,
               elevation: 0,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10)),
@@ -159,7 +160,7 @@ import '../../../data/services/auth_service.dart';class SettingsController exten
               // TODO: call delete account API
               Get.snackbar('Coming Soon', 'Account deletion will be available soon.',
                   snackPosition: SnackPosition.BOTTOM,
-                  backgroundColor: const Color(0xFF0A2A3C),
+                  backgroundColor: AppColors.bgCard,
                   colorText: Colors.white70);
             },
             child: Text('Delete',
@@ -174,7 +175,7 @@ import '../../../data/services/auth_service.dart';class SettingsController exten
   void showSignOutDialog() {
     Get.dialog(
       AlertDialog(
-        backgroundColor: const Color(0xFF0A2A3C),
+        backgroundColor: AppColors.bgCard,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text('Sign Out?',
             style: TextStyle(
@@ -192,8 +193,8 @@ import '../../../data/services/auth_service.dart';class SettingsController exten
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF6B6B).withOpacity(0.2),
-              foregroundColor: const Color(0xFFFF6B6B),
+              backgroundColor: AppColors.accentSoftRed.withOpacity(0.2),
+              foregroundColor: AppColors.accentSoftRed,
               elevation: 0,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10)),
@@ -216,7 +217,7 @@ import '../../../data/services/auth_service.dart';class SettingsController exten
       feature,
       'Coming soon!',
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: const Color(0xFF0A2A3C),
+      backgroundColor: AppColors.bgCard,
       colorText: Colors.white70,
       duration: const Duration(seconds: 2),
     );

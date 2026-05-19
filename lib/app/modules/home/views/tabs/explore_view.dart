@@ -2,95 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
+import 'package:logger/logger.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/data/services/data_service.dart';
 
 import '../../../../../res/assets_res.dart';
+import '../../../../data/services/explore_chat_service.dart';
 import '../../../../widgets/cards/category_item_card.dart';
 import '../../../../widgets/cards/recommendation_card.dart';
+import '../../../../widgets/chat/explore_chat_bubble.dart';
+import '../../controllers/explore_chat_controller.dart';
 
 class ExploreView extends StatelessWidget {
   const ExploreView({super.key});
 
-  void _showLocationBottomSheet(BuildContext context, DataService ctrl) {
-    Get.bottomSheet(
-      Container(
-        padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 5.w),
-        decoration: const BoxDecoration(
-          color: Color(0xFF051923),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            SizedBox(height: 3.h),
-            Text(
-              'Select Location',
-              style: GoogleFonts.poppins(
-                color: Colors.white,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(height: 2.h),
-            Flexible(
-              child: ListView.separated(
-                shrinkWrap: true,
-                itemCount: ctrl.availableLocations.length,
-                separatorBuilder: (_, __) =>
-                    const Divider(color: Colors.white10),
-                itemBuilder: (context, index) {
-                  final location = ctrl.availableLocations[index];
-                  final isSelected = location == ctrl.selectedLocation;
-                  return ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      location,
-                      style: GoogleFonts.poppins(
-                        color: isSelected
-                            ? const Color(0xFF00D4AA)
-                            : Colors.white,
-                        fontSize: 14.sp,
-                      ),
-                    ),
-                    trailing: isSelected
-                        ? const Icon(
-                            Ionicons.checkmark,
-                            color: Color(0xFF00D4AA),
-                          )
-                        : null,
-                    onTap: () {
-                      ctrl.setLocation(location);
-                      Get.back();
-                    },
-                  );
-                },
-              ),
-            ),
-            SizedBox(height: 2.h),
-          ],
-        ),
-      ),
-      isScrollControlled: true,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    DataService dataService = Get.find();
+    final dataService = Get.find<DataService>();
+    final chatCtrl = Get.find<ExploreChatController>();
+
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Stack(
         children: [
           Positioned(
@@ -106,416 +39,455 @@ class ExploreView extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 7.h),
+              SizedBox(height: 6.h),
 
-              // Header Row: Greeting & Location + Notification Icon
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Obx(
-                          () => Text(
-                            'Hello, ${dataService.userFirstName}!',
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontSize: 20.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 0.5.h),
-                        GestureDetector(
-                          onTap: () =>
-                              _showLocationBottomSheet(context, dataService),
-                          behavior: HitTestBehavior.opaque,
-                          child: Row(
-                            children: [
-                              Icon(
-                                Ionicons.location_outline,
-                                color: const Color(0xFF00D4AA),
-                                size: 14.sp,
-                              ),
-                              SizedBox(width: 1.w),
-                              Obx(
-                                () => Text(
-                                  dataService.selectedLocation.value,
-                                  style: GoogleFonts.poppins(
-                                    color: Colors.white70,
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 1.w),
-                              Icon(
-                                Ionicons.chevron_down,
-                                color: Colors.white70,
-                                size: 12.sp,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF0A2A3C),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white10),
-                      ),
-                      padding: EdgeInsets.all(3.w),
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Icon(
-                            Ionicons.notifications_outline,
-                            color: Colors.white,
-                            size: 18.sp,
-                          ),
-                          Positioned(
-                            right: 0,
-                            top: 0,
-                            child: Container(
-                              width: 8,
-                              height: 8,
-                              decoration: const BoxDecoration(
-                                color: Color(
-                                  0xFF00D4AA,
-                                ), // Using WaveClubs accent color for dot
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 3.h),
-
-              // Search Bar & Filter Button Row
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.w),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF0A2A3C),
-                          borderRadius: BorderRadius.circular(30),
-                          border: Border.all(color: Colors.white10),
-                        ),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 4.w,
-                          vertical: 1.5.h,
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Ionicons.search_outline,
-                              color: Colors.white54,
-                              size: 16.sp,
-                            ),
-                            SizedBox(width: 2.w),
-                            Expanded(
-                              child: TextField(
-                                style: GoogleFonts.poppins(
-                                  color: Colors.white,
-                                  fontSize: 13.sp,
-                                ),
-                                decoration: InputDecoration(
-                                  hintText: 'Search sessions or spots...',
-                                  hintStyle: GoogleFonts.poppins(
-                                    color: Colors.white54,
-                                    fontSize: 13.sp,
-                                  ),
-                                  border: InputBorder.none,
-                                  isDense: true,
-                                  contentPadding: EdgeInsets.zero,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 3.w),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF0A2A3C),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white10),
-                      ),
-                      padding: EdgeInsets.all(3.w),
-                      child: Icon(
-                        Ionicons.options_outline,
-                        color: Colors.white,
-                        size: 18.sp,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Main Content Area
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.only(top: 24, bottom: 100),
-                  children: [
-                    _buildRecommendationsSection(dataService),
-                    Obx(() => _buildCategoriesSection(dataService)),
-                  ],
-                ),
-              ),
+              // ── Body ────────────────────────────────────────────────────
+              Expanded(child: _ChatBody(ctrl: chatCtrl)),
             ],
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildRecommendationsSection(DataService ctrl) {
+// ── Chat body ──────────────────────────────────────────────────────────────────
+
+class _ChatBody extends StatelessWidget {
+  final ExploreChatController ctrl;
+  const _ChatBody({required this.ctrl});
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 5.w),
-          child: Row(
+        // Main area — welcome state when empty, messages when active
+        Expanded(
+          child: Obx(() {
+            if (ctrl.messages.isEmpty) {
+              return _WelcomeView(ctrl: ctrl);
+            }
+            return Column(
+              children: [
+                Image.asset(AssetsRes.LOGO, width: 60.w),
+                SizedBox(
+                  width: 100.w,
+                  height: 65.h,
+                  child: ListView.builder(
+                    controller: ctrl.scrollController,
+                    padding: EdgeInsets.fromLTRB(5.w, 1.h, 5.w, 2.h),
+                    itemCount: ctrl.messages.length,
+                    itemBuilder: (_, i) =>
+                        ExploreChatBubble(message: ctrl.messages[i]),
+                  ),
+                ),
+              ],
+            );
+          }),
+        ),
+
+        // Typing indicator
+        Obx(() {
+          if (!ctrl.isTyping) return const SizedBox.shrink();
+          return Padding(
+            padding: EdgeInsets.only(left: 5.w, bottom: 0.5.h),
+            child: Row(
+              children: [
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: AppColors.accentGreen,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.waves, color: Colors.white, size: 18),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                  decoration: const BoxDecoration(
+                    color: AppColors.bgCard,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(4),
+                      topRight: Radius.circular(18),
+                      bottomLeft: Radius.circular(18),
+                      bottomRight: Radius.circular(18),
+                    ),
+                  ),
+                  child: const _TypingDots(),
+                ),
+              ],
+            ),
+          );
+        }),
+
+        _ChatInputBar(ctrl: ctrl),
+      ],
+    );
+  }
+}
+
+// ── Welcome / empty state ─────────────────────────────────────────────────────
+
+const _kTopics = [
+  _Topic('Best spots\nnearby', Ionicons.location_outline),
+  _Topic('Beginner\nlessons', Ionicons.water_outline),
+  _Topic('Group\nsessions', Ionicons.people_outline),
+  _Topic('Rental\ngear', Ionicons.bicycle_outline),
+];
+
+class _WelcomeView extends StatelessWidget {
+  final ExploreChatController ctrl;
+  const _WelcomeView({required this.ctrl});
+
+  IconData _iconFor(String s) {
+    final l = s.toLowerCase();
+    if (l.contains('sunset') || l.contains('sun'))
+      return Ionicons.sunny_outline;
+    if (l.contains('lesson') || l.contains('beginner'))
+      return Ionicons.water_outline;
+    if (l.contains('group') || l.contains('session'))
+      return Ionicons.people_outline;
+    if (l.contains('near') || l.contains('spot'))
+      return Ionicons.location_outline;
+    if (l.contains('mad') || l.contains('price') || l.contains('budget'))
+      return Ionicons.cash_outline;
+    if (l.contains('advanced')) return Ionicons.flash_outline;
+    return Ionicons.chatbubble_ellipses_outline;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dataService = Get.find<DataService>();
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 20.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Image.asset(AssetsRes.ICON_LOGO, width: 15.w),
+          SizedBox(height: 2.h),
+          // Greeting
+          Obx(
+            () => Text(
+              'Hi, ${dataService.userFirstName}!',
+              style: GoogleFonts.poppins(
+                color: AppColors.white,
+                fontSize: 22.sp,
+                fontWeight: FontWeight.w700,
+                height: 1.2,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Text(
+            'How can I help you?',
+            style: GoogleFonts.poppins(
+              color: AppColors.white,
+              fontSize: 22.sp,
+              fontWeight: FontWeight.w700,
+              height: 1.3,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 0.8.h),
+          Text(
+            'Your surf assistant is ready',
+            style: GoogleFonts.poppins(
+              color: AppColors.textSecondary,
+              fontSize: 14.sp,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 3.h),
+          // Quick suggestion chips
+          Wrap(
+            spacing: 8,
+            runSpacing: 10,
+            alignment: WrapAlignment.center,
+            children: ctrl.quickSuggestions.map((s) {
+              return GestureDetector(
+                onTap: () => ctrl.sendQuickSuggestion(s),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.bgCard,
+                    borderRadius: BorderRadius.circular(25),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.08),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        _iconFor(s),
+                        color: AppColors.textSecondary,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        s,
+                        style: GoogleFonts.poppins(
+                          color: AppColors.textPrimary,
+                          fontSize: 13.sp,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          SizedBox(height: 3.5.h),
+          // Popular topics header
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Recommended For You',
+                'Popular topics',
                 style: GoogleFonts.poppins(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              TextButton(
-                onPressed: () {},
-                style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF00D4AA),
-                  padding: EdgeInsets.zero,
-                  minimumSize: const Size(0, 0),
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                child: Text(
-                  'See All',
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 16),
-        SizedBox(
-          height: 250,
-          child: Obx(() {
-            if (ctrl.isLoadingRecommendations.value) {
-              return const Center(
-                child: CircularProgressIndicator(color: Color(0xFF00D4AA)),
-              );
-            }
-
-            if (ctrl.recommendedItems.isEmpty) {
-              return Center(
-                child: Text(
-                  'No recommendations found for this location.',
-                  style: GoogleFonts.poppins(color: Colors.white54),
+          SizedBox(height: 3.h),
+          // Topic cards
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 2,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            padding: EdgeInsets.zero,
+            childAspectRatio: 1.5,
+            children: _kTopics.map((topic) {
+              return GestureDetector(
+                onTap: () =>
+                    ctrl.sendQuickSuggestion(topic.label.replaceAll('\n', ' ')),
+                child: Container(
+                  padding: EdgeInsets.all(4.w),
+                  decoration: BoxDecoration(
+                    color: AppColors.bgCard,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.06),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: AppColors.bgElevated,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Icon(
+                          topic.icon,
+                          color: AppColors.textSecondary,
+                          size: 17,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        topic.label,
+                        style: GoogleFonts.poppins(
+                          color: AppColors.textPrimary,
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.w500,
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
-            }
+            }).toList(),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
+// ── Input bar ─────────────────────────────────────────────────────────────────
+
+class _ChatInputBar extends StatelessWidget {
+  final ExploreChatController ctrl;
+  const _ChatInputBar({required this.ctrl});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Container(
+        padding: EdgeInsets.fromLTRB(4.w, 1.h, 4.w, 12.h),
+        decoration: BoxDecoration(
+          color: AppColors.bgSecondary,
+          border: Border(
+            top: BorderSide(color: Colors.white.withValues(alpha: 0.07)),
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: AppColors.bgCard,
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.08),
+                  ),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.1.h),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: ctrl.textController,
+                        style: GoogleFonts.poppins(
+                          color: AppColors.white,
+                          fontSize: 13.sp,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: 'Type a message...',
+                          hintStyle: GoogleFonts.poppins(
+                            color: AppColors.textMuted,
+                            fontSize: 13.sp,
+                          ),
+                          border: InputBorder.none,
+                          isDense: true,
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                        onSubmitted: (_) => ctrl.sendMessage(),
+                        textInputAction: TextInputAction.send,
+                        maxLines: null,
+                      ),
+                    ),
+                    SizedBox(width: 2.w),
+                    Obx(() {
+                      final hasText = ctrl.inputText.value.trim().isNotEmpty;
+                      return Icon(
+                        Icons.mic_none_rounded,
+                        color: hasText
+                            ? Colors.transparent
+                            : AppColors.textMuted,
+                        size: 20,
+                      );
+                    }),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(width: 2.5.w),
+            Obx(() {
+              final hasText = ctrl.inputText.value.trim().isNotEmpty;
+              return GestureDetector(
+                onTap: hasText ? ctrl.sendMessage : null,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: 25.sp,
+                  height: 25.sp,
+                  decoration: BoxDecoration(
+                    color: hasText ? AppColors.accentGreen : AppColors.bgCard,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: hasText
+                          ? Colors.transparent
+                          : Colors.white.withValues(alpha: 0.08),
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.arrow_upward_rounded,
+                    color: hasText
+                        ? AppColors.bgSecondary
+                        : AppColors.textMuted,
+                    size: 22,
+                  ),
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TypingDots extends StatefulWidget {
+  const _TypingDots();
+
+  @override
+  State<_TypingDots> createState() => _TypingDotsState();
+}
+
+class _TypingDotsState extends State<_TypingDots>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (_, __) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: List.generate(3, (i) {
+            final offset = i / 3;
+            final value = (_controller.value - offset).clamp(0.0, 1.0);
+            final opacity = (value < 0.5 ? value * 2 : (1 - value) * 2).clamp(
+              0.3,
+              1.0,
+            );
             return Padding(
-              padding: EdgeInsets.only(left: 5.w),
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: ctrl.recommendedItems.length,
-                itemBuilder: (context, index) {
-                  final item = ctrl.recommendedItems[index];
-                  return RecommendationCard(item: item);
-                },
+              padding: EdgeInsets.only(right: i < 2 ? 4.0 : 0),
+              child: Opacity(
+                opacity: opacity,
+                child: Container(
+                  width: 6,
+                  height: 6,
+                  decoration: const BoxDecoration(
+                    color: AppColors.accentGreen,
+                    shape: BoxShape.circle,
+                  ),
+                ),
               ),
             );
           }),
-        ),
-      ],
+        );
+      },
     );
   }
+}
 
-  Widget _buildCategoriesSection(DataService ctrl) {
-    if (ctrl.isLoadingCategories.value) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 40),
-        child: Center(
-          child: CircularProgressIndicator(color: Color(0xFF00D4AA)),
-        ),
-      );
-    }
-
-    if (ctrl.categories.isEmpty) return const SizedBox.shrink();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: 32),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 5.w),
-          child: Text(
-            'Explore Categories',
-            style: GoogleFonts.poppins(
-              color: Colors.white,
-              fontSize: 16.sp,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        // Pills
-        SizedBox(
-          height: 40,
-          child: Obx(
-            () => ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 5.w),
-              scrollDirection: Axis.horizontal,
-              itemCount: ctrl.categories.length,
-              separatorBuilder: (context, index) => const SizedBox(width: 12),
-              itemBuilder: (context, index) {
-                final category = ctrl.categories[index];
-                final catColor = _parseColor(category.color);
-
-                return GestureDetector(
-                  onTap: () => ctrl.setCategory(category.id),
-                  child: Obx(
-                    () => AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: ctrl.selectedCategoryId.value == category.id
-                            ? catColor.withOpacity(0.2)
-                            : const Color(0xFF0A2A3C),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: ctrl.selectedCategoryId.value == category.id
-                              ? catColor.withOpacity(0.5)
-                              : Colors.white10,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            _getCategoryIcon(category.icon),
-                            size: 16,
-                            color: ctrl.selectedCategoryId.value == category.id
-                                ? catColor
-                                : Colors.white54,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            category.title,
-                            style: GoogleFonts.poppins(
-                              color:
-                                  ctrl.selectedCategoryId.value == category.id
-                                  ? catColor
-                                  : Colors.white54,
-                              fontSize: 12,
-                              fontWeight:
-                                  ctrl.selectedCategoryId.value == category.id
-                                  ? FontWeight.w600
-                                  : FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-        const SizedBox(height: 24),
-        // Grid
-        Obx(() {
-          if (ctrl.isLoadingCategoryItems.value) {
-            return const Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
-              child: Center(
-                child: CircularProgressIndicator(color: Color(0xFF00D4AA)),
-              ),
-            );
-          }
-
-          if (ctrl.categoryItems.isEmpty) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 40),
-              child: Center(
-                child: Text(
-                  'No items found in this category.',
-                  style: GoogleFonts.poppins(color: Colors.white54),
-                ),
-              ),
-            );
-          }
-
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 5.w),
-            child: Obx(
-              () => GridView.builder(
-                shrinkWrap: true,
-                padding: EdgeInsets.zero,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 1,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  childAspectRatio: 0.85,
-                ),
-                itemCount: ctrl.categoryItems.length,
-                itemBuilder: (context, index) {
-                  return CategoryItemCard(item: ctrl.categoryItems[index]);
-                },
-              ),
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  IconData _getCategoryIcon(String iconName) {
-    switch (iconName) {
-      case 'school':
-        return Icons.school_outlined;
-      case 'water':
-        return Icons.water_drop_outlined;
-      case 'holiday_village':
-        return Icons.holiday_village_outlined;
-      case 'surfing':
-        return Icons.surfing_outlined;
-      case 'directions_boat':
-        return Icons.directions_boat_outlined;
-      default:
-        return Icons.category_outlined;
-    }
-  }
-
-  Color _parseColor(String hexString) {
-    try {
-      final hex = hexString.replaceFirst('#', '');
-      return Color(int.parse('ff$hex', radix: 16));
-    } catch (_) {
-      return const Color(0xFF00D4AA);
-    }
-  }
+class _Topic {
+  final String label;
+  final IconData icon;
+  const _Topic(this.label, this.icon);
 }

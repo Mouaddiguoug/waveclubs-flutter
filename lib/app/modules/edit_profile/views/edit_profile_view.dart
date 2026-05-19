@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/modules/edit_profile/controllers/edit_profile_controller.dart';
 
 class EditProfileView extends GetView<EditProfileController> {
@@ -15,7 +16,7 @@ class EditProfileView extends GetView<EditProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Column(
         children: [
           _AppBar(controller: controller),
@@ -119,7 +120,7 @@ class _AppBar extends StatelessWidget {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF00D4AA),
+                      color: AppColors.accentGreen,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: controller.isSaving.value
@@ -127,14 +128,14 @@ class _AppBar extends StatelessWidget {
                             width: 16,
                             height: 16,
                             child: CircularProgressIndicator(
-                              color: Color(0xFF051923),
+                              color: AppColors.bgSecondary,
                               strokeWidth: 2,
                             ),
                           )
                         : Text(
                             'Save',
                             style: GoogleFonts.poppins(
-                              color: const Color(0xFF051923),
+                              color: AppColors.bgSecondary,
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w700,
                             ),
@@ -173,10 +174,10 @@ class _AvatarSection extends StatelessWidget {
             height: 88,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFF00D4AA), width: 2.5),
+              border: Border.all(color: AppColors.accentGreen, width: 2.5),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF00D4AA).withOpacity(0.25),
+                  color: AppColors.accentGreen.withValues(alpha: 0.25),
                   blurRadius: 18,
                   spreadRadius: 1,
                 ),
@@ -204,13 +205,13 @@ class _AvatarSection extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00D4AA),
+                  color: AppColors.accentGreen,
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFF051923), width: 2),
+                  border: Border.all(color: AppColors.bgSecondary, width: 2),
                 ),
                 child: const Icon(
                   Ionicons.camera_outline,
-                  color: Color(0xFF051923),
+                  color: AppColors.bgSecondary,
                   size: 15,
                 ),
               ),
@@ -222,12 +223,12 @@ class _AvatarSection extends StatelessWidget {
   }
 
   Widget _fallback(String initials) => Container(
-    color: const Color(0xFF0A2A3C),
+    color: AppColors.bgCard,
     child: Center(
       child: Text(
         initials,
         style: GoogleFonts.poppins(
-          color: const Color(0xFF00D4AA),
+          color: AppColors.accentGreen,
           fontSize: 28.sp,
           fontWeight: FontWeight.w700,
         ),
@@ -247,7 +248,7 @@ class _PersonalInfoSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF0A2A3C),
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
@@ -319,7 +320,7 @@ class _Field extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 0.8.h),
       child: Row(
         children: [
-          Icon(icon, color: const Color(0xFF00D4AA), size: 18),
+          Icon(icon, color: AppColors.accentGreen, size: 18),
           SizedBox(width: 3.w),
           Expanded(
             child: Column(
@@ -351,7 +352,7 @@ class _Field extends StatelessWidget {
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(vertical: 4),
                   ),
-                  cursorColor: const Color(0xFF00D4AA),
+                  cursorColor: AppColors.accentGreen,
                 ),
               ],
             ),
@@ -374,7 +375,7 @@ class _SkillSection extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
-        color: const Color(0xFF0A2A3C),
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
@@ -385,7 +386,7 @@ class _SkillSection extends StatelessWidget {
             children: [
               const Icon(
                 Ionicons.trophy_outline,
-                color: Color(0xFF00D4AA),
+                color: AppColors.accentGreen,
                 size: 16,
               ),
               SizedBox(width: 2.w),
@@ -574,7 +575,7 @@ Widget _sliderCard({
   return Container(
     padding: EdgeInsets.fromLTRB(4.w, 2.h, 4.w, 1.h),
     decoration: BoxDecoration(
-      color: const Color(0xFF0A2A3C),
+      color: AppColors.bgCard,
       borderRadius: BorderRadius.circular(16),
       border: Border.all(color: Colors.white.withOpacity(0.05)),
     ),
@@ -586,7 +587,7 @@ Widget _sliderCard({
           children: [
             Row(
               children: [
-                Icon(icon, color: const Color(0xFF00D4AA), size: 16),
+                Icon(icon, color: AppColors.accentGreen, size: 16),
                 SizedBox(width: 2.w),
                 Text(
                   title,
@@ -601,13 +602,13 @@ Widget _sliderCard({
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(
-                color: const Color(0xFF00D4AA).withOpacity(0.1),
+                color: AppColors.accentGreen.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
                 subtitle,
                 style: GoogleFonts.poppins(
-                  color: const Color(0xFF00D4AA),
+                  color: AppColors.accentGreen,
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w700,
                 ),
@@ -647,10 +648,10 @@ Widget _labelRow(String label, String value) {
 
 SliderThemeData _sliderTheme(BuildContext context) {
   return SliderTheme.of(context).copyWith(
-    activeTrackColor: const Color(0xFF00D4AA),
+    activeTrackColor: AppColors.accentGreen,
     inactiveTrackColor: Colors.white12,
-    thumbColor: const Color(0xFF00D4AA),
-    overlayColor: const Color(0xFF00D4AA).withOpacity(0.15),
+    thumbColor: AppColors.accentGreen,
+    overlayColor: AppColors.accentGreen.withValues(alpha: 0.15),
     trackHeight: 3,
     thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
   );
@@ -671,15 +672,15 @@ class _ErrorMessage extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 2.h),
         padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.5.h),
         decoration: BoxDecoration(
-          color: const Color(0xFFFF6B6B).withOpacity(0.1),
+          color: AppColors.accentSoftRed.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFFF6B6B).withOpacity(0.3)),
+          border: Border.all(color: AppColors.accentSoftRed.withValues(alpha: 0.3)),
         ),
         child: Row(
           children: [
             const Icon(
               Ionicons.warning_outline,
-              color: Color(0xFFFF6B6B),
+              color: AppColors.accentSoftRed,
               size: 16,
             ),
             SizedBox(width: 2.w),
@@ -687,7 +688,7 @@ class _ErrorMessage extends StatelessWidget {
               child: Text(
                 controller.errorMessage.value,
                 style: GoogleFonts.poppins(
-                  color: const Color(0xFFFF6B6B),
+                  color: AppColors.accentSoftRed,
                   fontSize: 11.sp,
                 ),
               ),
@@ -716,10 +717,10 @@ class _SaveButton extends StatelessWidget {
               : null,
           style: ElevatedButton.styleFrom(
             backgroundColor: controller.isDirty.value || controller.pickedImage.value!=null
-                ? const Color(0xFF00D4AA)
+                ? AppColors.accentGreen
                 : Colors.white12,
             foregroundColor: controller.isDirty.value || controller.pickedImage.value!=null
-                ? const Color(0xFF051923)
+                ? AppColors.bgSecondary
                 : Colors.white38,
             elevation: 0,
             padding: EdgeInsets.symmetric(vertical: 1.8.h),
@@ -732,7 +733,7 @@ class _SaveButton extends StatelessWidget {
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                    color: Color(0xFF051923),
+                    color: AppColors.bgSecondary,
                     strokeWidth: 2,
                   ),
                 )

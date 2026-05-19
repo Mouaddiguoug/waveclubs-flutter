@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 
 import '../../../../../res/assets_res.dart';
 import '../../../../data/models/lesson.dart';
@@ -48,7 +49,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
         padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.h),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color.fromARGB(255, 105, 190, 246)
+              ? AppColors.accentBlue
               : Colors.white.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(25),
         ),
@@ -61,7 +62,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Icon(
                   Ionicons.flame_outline,
                   size: 14,
-                  color: isSelected ? const Color(0xFF051923) : Colors.white70,
+                  color: isSelected ? AppColors.bgSecondary : Colors.white70,
                 ),
               ),
             if (label == 'Beginner')
@@ -70,7 +71,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Icon(
                   Ionicons.water_outline,
                   size: 14,
-                  color: isSelected ? const Color(0xFF051923) : Colors.white70,
+                  color: isSelected ? AppColors.bgSecondary : Colors.white70,
                 ),
               ),
             if (label == 'Intermediate')
@@ -79,7 +80,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Icon(
                   Ionicons.boat_outline,
                   size: 14,
-                  color: isSelected ? const Color(0xFF051923) : Colors.white70,
+                  color: isSelected ? AppColors.bgSecondary : Colors.white70,
                 ),
               ),
             if (label == 'Advanced')
@@ -88,13 +89,13 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Icon(
                   Ionicons.flash_outline,
                   size: 14,
-                  color: isSelected ? const Color(0xFF051923) : Colors.white70,
+                  color: isSelected ? AppColors.bgSecondary : Colors.white70,
                 ),
               ),
             Text(
               label,
               style: GoogleFonts.poppins(
-                color: isSelected ? const Color(0xFF051923) : Colors.white70,
+                color: isSelected ? AppColors.bgSecondary : Colors.white70,
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w600,
               ),
@@ -169,7 +170,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     vertical: 0.5.h,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF051923).withValues(alpha: 0.75),
+                    color: AppColors.bgSecondary.withValues(alpha: 0.75),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -196,7 +197,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF051923).withValues(alpha: 0.75),
+                    color: AppColors.bgSecondary.withValues(alpha: 0.75),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -286,7 +287,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     Text(
                       '€${price?.toStringAsFixed(0) ?? '--'}',
                       style: GoogleFonts.poppins(
-                        color: const Color(0xFF00D4AA),
+                        color: AppColors.accentGreen,
                         fontSize: 17.sp,
                         fontWeight: FontWeight.w700,
                       ),
@@ -306,8 +307,8 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               child: ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 105, 190, 246),
-                  foregroundColor: const Color(0xFF051923),
+                  backgroundColor: AppColors.accentBlue,
+                  foregroundColor: AppColors.bgSecondary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -376,7 +377,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Stack(
         children: [
           Positioned(
@@ -411,7 +412,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                         TextSpan(
                           text: "You",
                           style: GoogleFonts.poppins(
-                            color: const Color.fromARGB(255, 105, 190, 246),
+                            color: AppColors.accentBlue,
                             fontSize: 25.sp,
                             fontWeight: FontWeight.w700,
                             height: 1.25,
@@ -485,7 +486,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     text: "CONTINUE",
                     onPress: () => controller.completeOnboarding(),
                     background: Colors.white,
-                    textColor: const Color(0xFF051923),
+                    textColor: AppColors.bgSecondary,
                     width: 85.w,
                     height: 6.h,
                     borderRadius: BorderRadius.circular(16),
@@ -509,7 +510,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     width: 30.sp,
                     height: 30.sp,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF051923).withValues(alpha: .7),
+                      color: AppColors.bgSecondary.withValues(alpha: .7),
                       borderRadius: BorderRadius.circular(20.sp),
                     ),
                     child: Center(

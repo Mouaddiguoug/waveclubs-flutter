@@ -5,6 +5,7 @@ import 'package:ionicons/ionicons.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 
 import '../../../../../res/assets_res.dart';
 import '../../controllers/onboarding_controller.dart';
@@ -98,7 +99,7 @@ class SkillScreen extends GetView<OnboardingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Stack(
         children: [
           Positioned(
@@ -132,7 +133,7 @@ class SkillScreen extends GetView<OnboardingController> {
                       TextSpan(
                         text: "Skill Level",
                         style: GoogleFonts.poppins(
-                          color: const Color(0xFF00D4AA),
+                          color: AppColors.accentGreen,
                           fontSize: 25.sp,
                           fontWeight: FontWeight.w700,
                           height: 1.25,
@@ -189,7 +190,7 @@ class SkillScreen extends GetView<OnboardingController> {
                     width: 30.sp,
                     height: 30.sp,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF051923).withValues(alpha: .7),
+                      color: AppColors.bgSecondary.withValues(alpha: .7),
                       borderRadius: BorderRadius.circular(20.sp),
                     ),
                     child: Center(

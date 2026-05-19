@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:logger/logger.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/routes/app_pages.dart';
 import '../../../../../res/assets_res.dart';
 import '../../../../widgets/default_button.dart';
@@ -13,7 +14,7 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -69,7 +70,7 @@ class WelcomeScreen extends StatelessWidget {
                   text: "GET STARTED",
                   onPress: () => Get.toNamed(Routes.ONBOARDING_LOCATION),
                   background: Colors.white,
-                  textColor: const Color(0xFF051923),
+                  textColor: AppColors.bgSecondary,
                   width: 85.w,
                   height: 6.h,
                   borderRadius: BorderRadius.circular(16),

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
 import '../../../../res/assets_res.dart';
 
@@ -70,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: const BorderSide(
-                color: Color(0xFF00D4AA),
+                color: AppColors.accentGreen,
                 width: 1.5,
               ),
             ),
@@ -133,7 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Stack(
         children: [
           // Background gradients
@@ -244,7 +245,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(
                           authService.errorMessage.value,
                           style: GoogleFonts.poppins(
-                            color: Colors.redAccent,
+                            color: AppColors.accentSoftRed,
                             fontSize: 12.sp,
                           ),
                           textAlign: TextAlign.center,
@@ -266,11 +267,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               ? null
                               : _handleLogin,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF00D4AA),
-                            foregroundColor: const Color(0xFF051923),
-                            disabledBackgroundColor: const Color(
-                              0xFF00D4AA,
-                            ).withValues(alpha: 0.5),
+                            backgroundColor: AppColors.accentGreen,
+                            foregroundColor: AppColors.bgSecondary,
+                            disabledBackgroundColor: AppColors.accentGreen.withValues(alpha: 0.5),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
@@ -282,7 +281,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   height: 20,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: const Color(0xFF051923),
+                                    color: AppColors.bgSecondary,
                                   ),
                                 )
                               : Text(
@@ -334,14 +333,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           "Continue with Apple",
                           Ionicons.logo_apple,
                           Colors.white,
-                          const Color(0xFF051923),
+                          AppColors.bgSecondary,
                           onPressed: () => authService.signInWithApple(),
                         ),
                         _buildSocialBtn(
                           "Continue with Google",
                           Ionicons.logo_google,
                           Colors.white,
-                          const Color(0xFF051923),
+                          AppColors.bgSecondary,
                           onPressed: () => authService.signInWithGoogle(),
                         ),
                       ],
@@ -365,7 +364,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             TextSpan(
                               text: "Sign up",
                               style: GoogleFonts.poppins(
-                                color: const Color(0xFF00D4AA),
+                                color: AppColors.accentGreen,
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -396,7 +395,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: 30.sp,
                     height: 30.sp,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF051923).withValues(alpha: .7),
+                      color: AppColors.bgSecondary.withValues(alpha: .7),
                       borderRadius: BorderRadius.circular(20.sp),
                     ),
                     child: Center(
@@ -420,7 +419,7 @@ class _LoginScreenState extends State<LoginScreen> {
             return Container(
               color: Colors.black38,
               child: const Center(
-                child: CircularProgressIndicator(color: Color(0xFF00D4AA)),
+                child: CircularProgressIndicator(color: AppColors.accentGreen),
               ),
             );
           }),

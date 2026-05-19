@@ -5,6 +5,7 @@ import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
 import 'package:waveclubs_flutter/app/modules/home/controllers/home_controller.dart';
 
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import '../../../../../res/assets_res.dart';
 import '../../../../data/services/data_service.dart';
 import '../../../../widgets/cards/category_item_card.dart';
@@ -71,7 +72,7 @@ Widget _buildEmptyState() {
         Container(
           padding: EdgeInsets.all(6.w),
           decoration: BoxDecoration(
-            color: const Color(0xFF0A2A3C),
+            color: AppColors.bgCard,
             shape: BoxShape.circle,
           ),
           child: Icon(
@@ -105,8 +106,8 @@ Widget _buildEmptyState() {
         ElevatedButton(
           onPressed: () => Get.back(), // Or navigate to Explore
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF00D4AA),
-            foregroundColor: const Color(0xFF051923),
+            backgroundColor: AppColors.accentGreen,
+            foregroundColor: AppColors.bgSecondary,
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 1.5.h),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
           ),

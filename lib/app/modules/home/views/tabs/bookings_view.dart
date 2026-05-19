@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/modules/home/controllers/home_controller.dart';
 import 'package:waveclubs_flutter/app/widgets/header.dart';
 
@@ -16,7 +17,7 @@ class BookingsView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,7 +55,7 @@ class BookingsView extends GetView<HomeController> {
       return Container(
         margin: EdgeInsets.symmetric(horizontal: 6.w),
         decoration: BoxDecoration(
-          color: const Color(0xFF0A2A3C),
+          color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(14),
         ),
         padding: const EdgeInsets.all(4),
@@ -69,7 +70,7 @@ class BookingsView extends GetView<HomeController> {
                   padding: EdgeInsets.symmetric(vertical: 1.2.h),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFF00D4AA)
+                        ? AppColors.accentGreen
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -79,7 +80,7 @@ class BookingsView extends GetView<HomeController> {
                         f.$2,
                         style: GoogleFonts.poppins(
                           color: isSelected
-                              ? const Color(0xFF051923)
+                              ? AppColors.bgSecondary
                               : Colors.white54,
                           fontSize: 15.sp,
                           fontWeight: isSelected
@@ -103,7 +104,7 @@ class BookingsView extends GetView<HomeController> {
       if (controller.isLoading.value) {
         return const Center(
           child: CircularProgressIndicator(
-            color: Color(0xFF00D4AA),
+            color: AppColors.accentGreen,
             strokeWidth: 2,
           ),
         );
@@ -115,8 +116,8 @@ class BookingsView extends GetView<HomeController> {
 
       return RefreshIndicator(
         onRefresh: controller.fetchBookings,
-        color: const Color(0xFF00D4AA),
-        backgroundColor: const Color(0xFF0A2A3C),
+        color: AppColors.accentGreen,
+        backgroundColor: AppColors.bgCard,
         child: ListView.builder(
           padding: EdgeInsets.fromLTRB(6.w, 1.h, 6.w, 16.h),
           itemCount: bookings.length,
@@ -176,11 +177,11 @@ class _BookingCard extends GetView<HomeController> {
   Color get _statusColor {
     switch (booking.status?.toLowerCase()) {
       case 'confirmed':
-        return const Color(0xFF00D4AA);
+        return AppColors.accentGreen;
       case 'pending':
-        return const Color(0xFFFFB347);
+        return AppColors.accentAmber;
       case 'cancelled':
-        return const Color(0xFFFF6B6B);
+        return AppColors.accentSoftRed;
       case 'completed':
         return Colors.white38;
       default:
@@ -192,9 +193,9 @@ class _BookingCard extends GetView<HomeController> {
     switch (booking.paymentStatus?.toLowerCase()) {
       case 'paid':
       case 'card':
-        return const Color(0xFF00D4AA);
+        return AppColors.accentGreen;
       case 'cash':
-        return const Color(0xFFFFB347);
+        return AppColors.accentAmber;
       default:
         return Colors.white38;
     }
@@ -219,12 +220,12 @@ class _BookingCard extends GetView<HomeController> {
     return Container(
       margin: EdgeInsets.only(bottom: 2.h),
       decoration: BoxDecoration(
-        color: const Color(0xFF0A2A3C),
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: _isCancelled
               ? Colors.white10
-              : const Color(0xFF00D4AA).withOpacity(0.08),
+              : AppColors.accentGreen.withOpacity(0.08),
         ),
       ),
       child: Column(
@@ -247,17 +248,17 @@ class _BookingCard extends GetView<HomeController> {
             color: _isCancelled ? Colors.black54 : null,
             colorBlendMode: _isCancelled ? BlendMode.darken : BlendMode.dst,
             placeholder: (_, __) => Container(
-              color: const Color(0xFF051923),
+              color: AppColors.bgSecondary,
               child: const Center(
                 child: CircularProgressIndicator(
-                  color: Color(0xFF00D4AA),
+                  color: AppColors.accentGreen,
                   strokeWidth: 1.5,
                 ),
               ),
             ),
             errorWidget: (_, __, ___) => Container(
               height: 14.h,
-              color: const Color(0xFF051923),
+              color: AppColors.bgSecondary,
               child: const Icon(
                 Ionicons.image_outline,
                 color: Colors.white12,
@@ -274,7 +275,7 @@ class _BookingCard extends GetView<HomeController> {
             child: _badge(
               icon: Ionicons.business_outline,
               label: booking.club!.name!,
-              bg: const Color(0xFF051923).withOpacity(0.85),
+              bg: AppColors.bgSecondary.withOpacity(0.85),
             ),
           ),
         // Status badge (top-right)
@@ -315,7 +316,7 @@ class _BookingCard extends GetView<HomeController> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00D4AA).withOpacity(0.1),
+                  color: AppColors.accentGreen.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -323,14 +324,14 @@ class _BookingCard extends GetView<HomeController> {
                   children: [
                     const Icon(
                       Ionicons.water_outline,
-                      color: Color(0xFF00D4AA),
+                      color: AppColors.accentGreen,
                       size: 12,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       'Surf Session',
                       style: GoogleFonts.poppins(
-                        color: const Color(0xFF00D4AA),
+                        color: AppColors.accentGreen,
                         fontSize: 10.sp,
                         fontWeight: FontWeight.w600,
                       ),
@@ -416,7 +417,7 @@ class _BookingCard extends GetView<HomeController> {
                     Text(
                       '\$${booking.totalPrice!.toStringAsFixed(2)}',
                       style: GoogleFonts.poppins(
-                        color: const Color(0xFF00D4AA),
+                        color: AppColors.accentGreen,
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w700,
                       ),
@@ -463,16 +464,16 @@ class _BookingCard extends GetView<HomeController> {
                       vertical: 7,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF6B6B).withOpacity(0.1),
+                      color: AppColors.accentSoftRed.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: const Color(0xFFFF6B6B).withOpacity(0.3),
+                        color: AppColors.accentSoftRed.withOpacity(0.3),
                       ),
                     ),
                     child: Text(
                       'Cancel',
                       style: GoogleFonts.poppins(
-                        color: const Color(0xFFFF6B6B),
+                        color: AppColors.accentSoftRed,
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
                       ),
@@ -535,7 +536,7 @@ class _BookingCard extends GetView<HomeController> {
   void _confirmCancel(BuildContext context) {
     Get.dialog(
       AlertDialog(
-        backgroundColor: const Color(0xFF0A2A3C),
+        backgroundColor: AppColors.bgCard,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'Cancel Booking?',
@@ -559,8 +560,8 @@ class _BookingCard extends GetView<HomeController> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF6B6B).withOpacity(0.2),
-              foregroundColor: const Color(0xFFFF6B6B),
+              backgroundColor: AppColors.accentSoftRed.withOpacity(0.2),
+              foregroundColor: AppColors.accentSoftRed,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),

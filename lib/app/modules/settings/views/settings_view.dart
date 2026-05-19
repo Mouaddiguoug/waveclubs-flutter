@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/modules/settings/controllers/settings_controller.dart';
 import 'package:waveclubs_flutter/res/assets_res.dart';
 
@@ -16,7 +17,7 @@ class SettingsView extends GetView<SettingsController> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      backgroundColor: const Color(0xFF051923),
+      backgroundColor: AppColors.bgSecondary,
       body: Column(
         children: [
           _AppBar(),
@@ -248,8 +249,8 @@ class _AccountSection extends StatelessWidget {
           icon: Ionicons.trash_outline,
           label: 'Delete Account',
           onTap: ctrl.showDeleteAccountDialog,
-          labelColor: const Color(0xFFFF6B6B),
-          iconColor: const Color(0xFFFF6B6B),
+          labelColor: AppColors.accentSoftRed,
+          iconColor: AppColors.accentSoftRed,
           isLast: true,
         ),
       ],
@@ -268,7 +269,7 @@ class _AppInfoSection extends StatelessWidget {
     return Obx(() => Container(
       padding: EdgeInsets.symmetric(vertical: 2.5.h),
       decoration: BoxDecoration(
-        color: const Color(0xFF0A2A3C),
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
@@ -334,7 +335,7 @@ class _Section extends StatelessWidget {
           padding: EdgeInsets.only(left: 1.w, bottom: 1.2.h),
           child: Row(
             children: [
-              Icon(icon, color: const Color(0xFF00D4AA), size: 15),
+              Icon(icon, color: AppColors.accentGreen, size: 15),
               SizedBox(width: 2.w),
               Text(
                 title.toUpperCase(),
@@ -351,7 +352,7 @@ class _Section extends StatelessWidget {
         // Card
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF0A2A3C),
+            color: AppColors.bgCard,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withOpacity(0.05)),
           ),
@@ -391,13 +392,13 @@ class _Toggle extends StatelessWidget {
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: value
-                  ? const Color(0xFF00D4AA).withOpacity(0.12)
+                  ? AppColors.accentGreen.withOpacity(0.12)
                   : Colors.white.withOpacity(0.05),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               icon,
-              color: value ? const Color(0xFF00D4AA) : Colors.white38,
+              color: value ? AppColors.accentGreen : Colors.white38,
               size: 17,
             ),
           ),
@@ -435,7 +436,7 @@ class _Toggle extends StatelessWidget {
               height: 26,
               decoration: BoxDecoration(
                 color: value
-                    ? const Color(0xFF00D4AA)
+                    ? AppColors.accentGreen
                     : Colors.white.withOpacity(0.12),
                 borderRadius: BorderRadius.circular(13),
               ),
@@ -448,7 +449,7 @@ class _Toggle extends StatelessWidget {
                         toggleLabel!,
                         style: GoogleFonts.poppins(
                           color: value
-                              ? const Color(0xFF051923)
+                              ? AppColors.bgSecondary
                               : Colors.white38,
                           fontSize: 9.sp,
                           fontWeight: FontWeight.w700,

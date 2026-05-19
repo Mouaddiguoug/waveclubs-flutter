@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:sizer/sizer.dart';
+import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 
 import '../modules/settings/controllers/settings_controller.dart';
 
@@ -71,7 +72,7 @@ void showLanguagePicker(BuildContext context, SettingsController ctrl) {
     Container(
       padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 4.w),
       decoration: const BoxDecoration(
-        color: Color(0xFF0A2A3C), // Matching your card background
+        color: AppColors.bgCard, // Matching your card background
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Column(
@@ -133,13 +134,13 @@ class _LanguageOption extends StatelessWidget {
         title: Text(
           title,
           style: GoogleFonts.poppins(
-            color: isSelected ? const Color(0xFF00D4AA) : Colors.white,
+            color: isSelected ? AppColors.accentGreen : Colors.white,
             fontSize: 12.sp,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),
         ),
         trailing: isSelected
-            ? const Icon(Ionicons.checkmark_circle, color: Color(0xFF00D4AA))
+            ? const Icon(Ionicons.checkmark_circle, color: AppColors.accentGreen)
             : null,
       );
     });
