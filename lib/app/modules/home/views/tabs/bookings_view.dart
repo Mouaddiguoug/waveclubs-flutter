@@ -9,7 +9,7 @@ import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 import 'package:waveclubs_flutter/app/modules/home/controllers/home_controller.dart';
 import 'package:waveclubs_flutter/app/widgets/header.dart';
 
-import '../../../../data/models/booking.dart';
+import '../../../../data/models/booking_model.dart';
 
 class BookingsView extends GetView<HomeController> {
   const BookingsView({super.key});
@@ -170,7 +170,7 @@ class BookingsView extends GetView<HomeController> {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _BookingCard extends GetView<HomeController> {
-  final Booking booking;
+  final BookingModel booking;
 
   const _BookingCard({required this.booking});
 

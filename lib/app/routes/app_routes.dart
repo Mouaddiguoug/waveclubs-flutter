@@ -14,6 +14,7 @@ abstract class Routes {
   static const LOGIN = _Paths.LOGIN;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
   static const SETTINGS = _Paths.SETTINGS;
+  static const DETAILS = _Paths.DETAILS;
 }
 
 abstract class _Paths {
@@ -29,4 +30,5 @@ abstract class _Paths {
   static const LOGIN = "/auth/login";
   static const EDIT_PROFILE = '/edit-profile';
   static const SETTINGS = '/settings';
+  static const DETAILS = '/details';
 }

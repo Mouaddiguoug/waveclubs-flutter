@@ -96,20 +96,20 @@ class BookingClub {
   );
 }
 
-class Booking {
+class BookingModel {
   final BookingMeta meta;
   final BookingSession? session;
   final BookingSpot? spot;
   final BookingClub? club;
 
-  const Booking({
+  const BookingModel({
     required this.meta,
     this.session,
     this.spot,
     this.club,
   });
 
-  factory Booking.fromJson(Map<String, dynamic> j) => Booking(
+  factory BookingModel.fromJson(Map<String, dynamic> j) => BookingModel(
     meta: BookingMeta.fromJson(
       Map<String, dynamic>.from(j['booking'] ?? {}),
     ),

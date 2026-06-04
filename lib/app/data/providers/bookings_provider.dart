@@ -1,16 +1,16 @@
 import '../../constants/api_constants.dart';
-import '../models/booking.dart';
+import '../models/booking_model.dart';
 import 'base_provider.dart';
 
 class BookingsProvider extends BaseProvider {
-  Future<List<Booking>> fetchMyBookings() async {
+  Future<List<BookingModel>> fetchMyBookings() async {
     try {
       final response = await dio.get(ApiConstants.BOOKINGS);
       if (response.statusCode == 200 && response.data != null) {
         final List<dynamic> bookingsJson =
             response.data['bookings'] ?? response.data['data'] ?? [];
         return bookingsJson
-            .map((json) => Booking.fromJson(Map<String, dynamic>.from(json)))
+            .map((json) => BookingModel.fromJson(Map<String, dynamic>.from(json)))
             .toList();
       }
       return [];

@@ -8,7 +8,7 @@ import 'package:logger/logger.dart';
 import 'package:waveclubs_flutter/app/data/services/data_service.dart';
 
 import '../../routes/app_pages.dart';
-import '../models/user.dart';
+import '../models/user_model.dart';
 import '../providers/auth_provider.dart' as wave_auth;
 
 class AuthService extends GetxService{
@@ -16,7 +16,7 @@ class AuthService extends GetxService{
   final Logger _logger = Logger();
   final wave_auth.AuthProvider _authProvider = wave_auth.AuthProvider();
 
-  Rxn<WaveUser> currentUser = Rxn<WaveUser>(null);
+  Rxn<UserModel> currentUser = Rxn<UserModel>(null);
   RxBool isLoading = false.obs;
   RxString errorMessage = ''.obs;
 
@@ -209,7 +209,7 @@ class AuthService extends GetxService{
 
     try {
       final response = await _authProvider.getCurrentUser();
-      currentUser.value = WaveUser.fromJson(response);
+      currentUser.value = UserModel.fromJson(response);
       return true;
     } catch (e) {
       _logger.w('Session validation failed', error: e);
@@ -253,7 +253,7 @@ class AuthService extends GetxService{
     // Save user data
     final userData = response['data'];
     if (userData != null) {
-      currentUser.value = WaveUser.fromJson(
+      currentUser.value = UserModel.fromJson(
         Map<String, dynamic>.from(userData),
       );
       box.write('user_data', userData);

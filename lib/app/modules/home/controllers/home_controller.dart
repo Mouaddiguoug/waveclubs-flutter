@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:ionicons/ionicons.dart';
 
 import '../../../constants/constant_colors.dart';
-import '../../../data/models/booking.dart';
+import '../../../data/models/booking_model.dart';
 import '../../../data/providers/bookings_provider.dart';
 import '../../../data/services/auth_service.dart';
 
@@ -13,7 +13,7 @@ class HomeController extends GetxController {
   final AuthService authService = Get.find<AuthService>();
   final BookingsProvider _bookingsProvider = BookingsProvider();
 
-  RxList<Booking> allBookings = <Booking>[].obs;
+  RxList<BookingModel> allBookings = <BookingModel>[].obs;
   RxString selectedFilter = 'upcoming'.obs; // upcoming | past | all
 
   PageController tabPageController = PageController(initialPage: 0);
@@ -155,7 +155,7 @@ class HomeController extends GetxController {
       final idx = allBookings.indexWhere((b) => b.id == bookingId);
       if (idx != -1) {
         final old = allBookings[idx];
-        allBookings[idx] = Booking(
+        allBookings[idx] = BookingModel(
           meta: BookingMeta(
             id: old.meta.id,
             type: old.meta.type,
@@ -193,7 +193,7 @@ class HomeController extends GetxController {
     }
   }
 
-  List<Booking> get filteredBookings {
+  List<BookingModel> get filteredBookings {
     switch (selectedFilter.value) {
       case 'upcoming':
         return allBookings.where((b) => b.isUpcoming).toList();

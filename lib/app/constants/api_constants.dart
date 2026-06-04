@@ -6,7 +6,7 @@ class ApiConstants {
   // Route intelligently based on Emulator/Simulator
   static String get BASE_URL {
     if (Platform.isAndroid) {
-      return "https://api.waveclubs.com"; //"http://10.0.2.2:3000";
+      return "https://api.waveclubs.com";/*"http://10.0.2.2:3000";*//*"http://10.179.120.76:3000"; */
     } else {
       return "https://api.waveclubs.com";
     }

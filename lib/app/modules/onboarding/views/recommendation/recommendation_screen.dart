@@ -8,7 +8,7 @@ import 'package:sizer/sizer.dart';
 import 'package:waveclubs_flutter/app/constants/constant_colors.dart';
 
 import '../../../../../res/assets_res.dart';
-import '../../../../data/models/lesson.dart';
+import '../../../../data/models/lesson_model.dart';
 import '../../../../widgets/default_button.dart';
 import '../../controllers/onboarding_controller.dart';
 
@@ -33,7 +33,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
     });
   }
 
-  List<Lesson> get _filteredLessons {
+  List<LessonModel> get _filteredLessons {
     if (_selectedFilter == 'All') return controller.recommendations;
     return controller.recommendations
         .where((l) => l.level?.toLowerCase() == _selectedFilter.toLowerCase())
@@ -106,7 +106,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
     );
   }
 
-  Widget _buildLessonCard(Lesson lesson) {
+  Widget _buildLessonCard(LessonModel lesson) {
     final image = lesson.organization?.images?.isNotEmpty == true
         ? lesson.organization!.images!.first
         : null;

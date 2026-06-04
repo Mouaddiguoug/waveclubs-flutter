@@ -1,3 +1,5 @@
+import 'package:logger/logger.dart';
+
 class RecommendationItem {
   final String type; // 'course', 'session', 'course_template', etc.
   final int matchScore;

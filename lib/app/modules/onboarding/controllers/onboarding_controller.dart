@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:waveclubs_flutter/app/routes/app_pages.dart';
 
-import '../../../data/models/lesson.dart';
+import '../../../data/models/lesson_model.dart';
 import '../../../data/models/onboarding.dart';
 import '../../../data/providers/lessons_provider.dart';
 
@@ -15,7 +15,7 @@ class OnboardingController extends GetxController {
 
   var isLoadingLocation = false.obs;
   var isLoadingRecommendations = false.obs;
-  var recommendations = <Lesson>[].obs;
+  var recommendations = <LessonModel>[].obs;
 
   @override
   void onInit() {

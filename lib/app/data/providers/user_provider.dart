@@ -4,12 +4,12 @@ import 'package:dio/dio.dart';
 import 'package:mime/mime.dart';
 
 import '../../constants/api_constants.dart';
-import '../models/user.dart';
+import '../models/user_model.dart';
 import 'base_provider.dart';
 
 class UserProvider extends BaseProvider {
   /// PATCH /users/me  — update profile fields
-  Future<WaveUser> updateProfile({
+  Future<UserModel> updateProfile({
     String? name,
     String? userName,
     String? phone,
@@ -27,7 +27,7 @@ class UserProvider extends BaseProvider {
     );
 
     final userData = response.data['data'] ?? response.data;
-    return WaveUser.fromJson(Map<String, dynamic>.from(userData));
+    return UserModel.fromJson(Map<String, dynamic>.from(userData));
   }
 
   Future<void> updateSurfPreferences({String? skillLevel,

@@ -9,7 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:logger/logger.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../../data/models/user.dart';
+import '../../../data/models/user_model.dart';
 import '../../../data/providers/user_provider.dart';
 import '../../../data/services/auth_service.dart';
 
@@ -68,7 +68,7 @@ class EditProfileController extends GetxController {
     phoneCtrl.addListener(_checkDirty);
   }
 
-  void _initFromUser(WaveUser? u) {
+  void _initFromUser(UserModel? u) {
     _origName = u?.name ?? '';
     _origUserName = u?.userName ?? '';
     _origPhone = u?.phone ?? '';

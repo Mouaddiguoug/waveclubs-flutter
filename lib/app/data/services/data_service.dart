@@ -4,9 +4,9 @@ import 'package:logger/logger.dart';
 import 'package:waveclubs_flutter/app/data/services/auth_service.dart';
 
 import '../models/explore_category.dart';
-import '../models/lesson.dart';
+import '../models/lesson_model.dart';
 import '../models/recommendation_item.dart';
-import '../models/session.dart';
+import '../models/session_model.dart';
 import '../providers/categories_provider.dart';
 import '../providers/lessons_provider.dart';
 import '../providers/recommendations_provider.dart';
@@ -29,8 +29,8 @@ class DataService extends GetxService {
   var selectedLocation = 'Loading...'.obs;
   Rxn<String> userFirstName = Rxn<String>(null);
 
-  RxList<Session> allSessions = <Session>[].obs;
-  RxList<Lesson> allLessons = <Lesson>[].obs;
+  RxList<SessionModel> allSessions = <SessionModel>[].obs;
+  RxList<LessonModel> allLessons = <LessonModel>[].obs;
   RxList<RecommendationItem> recommendedItems = <RecommendationItem>[].obs;
 
   RxList<ExploreCategory> categories = <ExploreCategory>[].obs;
