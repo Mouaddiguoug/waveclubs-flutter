@@ -1,3 +1,4 @@
+import 'package:logger/logger.dart';
 import 'package:waveclubs_flutter/app/data/models/equipment_model.dart';
 import 'package:waveclubs_flutter/app/data/models/surf_package_model.dart';
 
@@ -21,6 +22,17 @@ class DetailsProvider extends BaseProvider {
   Future<Map<String, dynamic>?> fetchCourse(String id) async {
     try {
       final r = await dio.get('${ApiConstants.COURSES}/$id');
+      final data = r.data['data'] ?? r.data;
+      return Map<String, dynamic>.from(data);
+    } catch (e) {
+      logger.e('fetchCourse error', error: e);
+      return null;
+    }
+  }
+  // ── Course Template ─────────────────────────────────────────────────
+  Future<Map<String, dynamic>?> fetchCourseTemplate(String id) async {
+    try {
+      final r = await dio.get('/organizations/$id/course-templates');
       final data = r.data['data'] ?? r.data;
       return Map<String, dynamic>.from(data);
     } catch (e) {

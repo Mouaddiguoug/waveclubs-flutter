@@ -37,7 +37,6 @@ class CategoriesProvider extends BaseProvider {
 
       if (response.statusCode == 200 && response.data != null) {
         final List<dynamic> rawList = response.data['data'] ?? [];
-        print(rawList);
         return rawList
             .map(
               (item) =>

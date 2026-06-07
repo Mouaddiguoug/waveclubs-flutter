@@ -13,7 +13,6 @@ class DetailsView extends GetView<DetailsController> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: const Color(0xFF051923),
       body: Obx(() {
@@ -63,6 +62,7 @@ class DetailsView extends GetView<DetailsController> {
       case DetailType.session:
         return [_SessionSection(ctrl: ctrl)];
       case DetailType.course:
+      case DetailType.courseTemplate:
         return [_CourseSection(ctrl: ctrl)];
       case DetailType.rental:
         return [_RentalSection(ctrl: ctrl)];
@@ -75,21 +75,24 @@ class DetailsView extends GetView<DetailsController> {
 
 class _LoadingState extends StatelessWidget {
   const _LoadingState();
+
   @override
-  Widget build(BuildContext context) => const Scaffold(
-    backgroundColor: Color(0xFF051923),
-    body: Center(
-      child: CircularProgressIndicator(
-        color: Color(0xFF00D4AA),
-        strokeWidth: 2,
-      ),
-    ),
-  );
+  Widget build(BuildContext context) =>
+      const Scaffold(
+        backgroundColor: Color(0xFF051923),
+        body: Center(
+          child: CircularProgressIndicator(
+            color: Color(0xFF00D4AA),
+            strokeWidth: 2,
+          ),
+        ),
+      );
 }
 
 
 class _ImageHeader extends StatelessWidget {
   final DetailsController ctrl;
+
   const _ImageHeader({required this.ctrl});
 
   @override
@@ -121,18 +124,20 @@ class _ImageHeader extends StatelessWidget {
               return CachedNetworkImage(
                 imageUrl: url,
                 fit: BoxFit.cover,
-                placeholder: (_, __) => Container(
-                  color: const Color(0xFF0A2A3C),
-                  child: const Center(
-                    child: CircularProgressIndicator(
-                        color: Color(0xFF00D4AA), strokeWidth: 1.5),
-                  ),
-                ),
-                errorWidget: (_, __, ___) => Container(
-                  color: const Color(0xFF0A2A3C),
-                  child: const Icon(Ionicons.image_outline,
-                      color: Colors.white12, size: 48),
-                ),
+                placeholder: (_, __) =>
+                    Container(
+                      color: const Color(0xFF0A2A3C),
+                      child: const Center(
+                        child: CircularProgressIndicator(
+                            color: Color(0xFF00D4AA), strokeWidth: 1.5),
+                      ),
+                    ),
+                errorWidget: (_, __, ___) =>
+                    Container(
+                      color: const Color(0xFF0A2A3C),
+                      child: const Icon(Ionicons.image_outline,
+                          color: Colors.white12, size: 48),
+                    ),
               );
             }),
             Container(
@@ -150,27 +155,28 @@ class _ImageHeader extends StatelessWidget {
                 bottom: 14,
                 left: 0,
                 right: 0,
-                child: Obx(() => Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(images.length, (i) {
-                    final active = ctrl.currentImageIndex.value == i;
-                    return GestureDetector(
-                      onTap: () => ctrl.currentImageIndex.value = i,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.symmetric(horizontal: 3),
-                        width: active ? 20 : 6,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: active
-                              ? const Color(0xFF00D4AA)
-                              : Colors.white30,
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                      ),
-                    );
-                  }),
-                )),
+                child: Obx(() =>
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(images.length, (i) {
+                        final active = ctrl.currentImageIndex.value == i;
+                        return GestureDetector(
+                          onTap: () => ctrl.currentImageIndex.value = i,
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            margin: const EdgeInsets.symmetric(horizontal: 3),
+                            width: active ? 20 : 6,
+                            height: 6,
+                            decoration: BoxDecoration(
+                              color: active
+                                  ? const Color(0xFF00D4AA)
+                                  : Colors.white30,
+                              borderRadius: BorderRadius.circular(3),
+                            ),
+                          ),
+                        );
+                      }),
+                    )),
               ),
             if (images.length > 1)
               GestureDetector(
@@ -196,6 +202,7 @@ class _ImageHeader extends StatelessWidget {
 
 class _TitleRow extends StatelessWidget {
   final DetailsController ctrl;
+
   const _TitleRow({required this.ctrl});
 
   @override
@@ -214,7 +221,8 @@ class _TitleRow extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: ctrl.typeColor.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: ctrl.typeColor.withValues(alpha: .4)),
+                  border: Border.all(
+                      color: ctrl.typeColor.withValues(alpha: .4)),
                 ),
                 child: Text(
                   ctrl.typeLabel.toUpperCase(),
@@ -240,10 +248,11 @@ class _TitleRow extends StatelessWidget {
           ),
         ),
 
-        Obx(() => _PriceBadge(
-          price: ctrl.displayPrice,
-          color: ctrl.typeColor,
-        )),
+        Obx(() =>
+            _PriceBadge(
+              price: ctrl.displayPrice,
+              color: ctrl.typeColor,
+            )),
       ],
     );
   }
@@ -252,6 +261,7 @@ class _TitleRow extends StatelessWidget {
 class _PriceBadge extends StatelessWidget {
   final double price;
   final Color color;
+
   const _PriceBadge({required this.price, required this.color});
 
   @override
@@ -283,6 +293,7 @@ class _PriceBadge extends StatelessWidget {
 
 class _OrgRow extends StatelessWidget {
   final DetailsController ctrl;
+
   const _OrgRow({required this.ctrl});
 
   @override
@@ -355,6 +366,7 @@ class _OrgRow extends StatelessWidget {
 
 class _QuickStats extends StatelessWidget {
   final DetailsController ctrl;
+
   const _QuickStats({required this.ctrl});
 
   @override
@@ -372,7 +384,8 @@ class _QuickStats extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: stats
-            .expand((s) => [
+            .expand((s) =>
+        [
           s,
           if (s != stats.last)
             Container(width: 1, height: 36, color: Colors.white10),
@@ -383,20 +396,21 @@ class _QuickStats extends StatelessWidget {
   }
 
   List<Widget> _buildStats(DetailsController ctrl) {
-    Widget stat(IconData icon, String value, String label) => Column(
-      children: [
-        Icon(icon, color: const Color(0xFF00D4AA), size: 18),
-        SizedBox(height: 0.4.h),
-        Text(value,
-            style: GoogleFonts.poppins(
-                color: Colors.white,
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w700)),
-        Text(label,
-            style: GoogleFonts.poppins(
-                color: Colors.white38, fontSize: 9.sp)),
-      ],
-    );
+    Widget stat(IconData icon, String value, String label) =>
+        Column(
+          children: [
+            Icon(icon, color: const Color(0xFF00D4AA), size: 18),
+            SizedBox(height: 0.4.h),
+            Text(value,
+                style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700)),
+            Text(label,
+                style: GoogleFonts.poppins(
+                    color: Colors.white38, fontSize: 9.sp)),
+          ],
+        );
 
     switch (ctrl.itemType) {
       case DetailType.session:
@@ -406,22 +420,29 @@ class _QuickStats extends StatelessWidget {
         final end = d['endTime'] ?? '';
         final spots = ctrl.spotsAvailable;
         return [
-          if (date.isNotEmpty) stat(Ionicons.calendar_outline, _fmtDate(date), 'Date'),
-          if (start.isNotEmpty) stat(Ionicons.time_outline, '$start - $end', 'Time'),
+          if (date.isNotEmpty) stat(
+              Ionicons.calendar_outline, _fmtDate(date), 'Date'),
+          if (start.isNotEmpty) stat(
+              Ionicons.time_outline, '$start - $end', 'Time'),
           stat(Ionicons.people_outline, '$spots', 'Spots left'),
         ];
 
       case DetailType.course:
+      case DetailType.courseTemplate:
         final d = ctrl.rawData.value ?? {};
         final days = d['durationDays'];
         final hours = d['durationHours'];
         final start = d['startDate'] ?? '';
         final level = d['level'] ?? '';
         return [
-          if (start.isNotEmpty) stat(Ionicons.calendar_outline, _fmtDate(start), 'Starts'),
-          if (days != null) stat(Ionicons.sunny_outline, '${days}d', 'Duration'),
-          if (hours != null) stat(Ionicons.time_outline, '${hours}h', 'Per day'),
-          if (level.isNotEmpty) stat(Ionicons.trophy_outline, _cap(level), 'Level'),
+          if (start.isNotEmpty) stat(
+              Ionicons.calendar_outline, _fmtDate(start), 'Starts'),
+          if (days != null) stat(
+              Ionicons.sunny_outline, '${days}d', 'Duration'),
+          if (hours != null) stat(
+              Ionicons.time_outline, '${hours}h', 'Per day'),
+          if (level.isNotEmpty) stat(
+              Ionicons.trophy_outline, _cap(level), 'Level'),
         ];
 
       case DetailType.rental:
@@ -440,7 +461,8 @@ class _QuickStats extends StatelessWidget {
         return [
           if (p?.durationDays != null)
             stat(Ionicons.sunny_outline, '${p!.durationDays}d', 'Duration'),
-          stat(Ionicons.people_outline, '${p?.spotsAvailable ?? 0}', 'Spots left'),
+          stat(Ionicons.people_outline, '${p?.spotsAvailable ?? 0}',
+              'Spots left'),
           stat(Ionicons.person_outline, '${p?.capacity ?? 0}', 'Max size'),
         ];
     }
@@ -449,11 +471,14 @@ class _QuickStats extends StatelessWidget {
   String _fmtDate(String s) {
     try {
       final d = DateTime.parse(s);
-      const m = ['Jan','Feb','Mar','Apr','May','Jun',
-        'Jul','Aug','Sep','Oct','Nov','Dec'];
+      const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       return '${m[d.month - 1]} ${d.day}';
-    } catch (_) { return s; }
+    } catch (_) {
+      return s;
+    }
   }
+
   String _cap(String s) =>
       s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 }
@@ -461,6 +486,7 @@ class _QuickStats extends StatelessWidget {
 
 class _SessionSection extends StatelessWidget {
   final DetailsController ctrl;
+
   const _SessionSection({required this.ctrl});
 
   @override
@@ -492,7 +518,8 @@ class _SessionSection extends StatelessWidget {
           ]),
           SizedBox(height: 2.5.h),
         ],
-        _SectionHeader(icon: Ionicons.information_circle_outline, title: 'Session Details'),
+        _SectionHeader(icon: Ionicons.information_circle_outline,
+            title: 'Session Details'),
         SizedBox(height: 1.h),
         _InfoCard(children: [
           _InfoRow(
@@ -512,6 +539,7 @@ class _SessionSection extends StatelessWidget {
       ],
     );
   }
+
   String _cap(String s) =>
       s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 }
@@ -519,6 +547,7 @@ class _SessionSection extends StatelessWidget {
 
 class _CourseSection extends StatelessWidget {
   final DetailsController ctrl;
+
   const _CourseSection({required this.ctrl});
 
   @override
@@ -554,43 +583,48 @@ class _CourseSection extends StatelessWidget {
         if (groupings.isNotEmpty) ...[
           _SectionHeader(icon: Ionicons.people_outline, title: 'Group Type'),
           SizedBox(height: 1.h),
-          Obx(() => _OptionChips(
-            options: groupings,
-            selected: ctrl.selectedGrouping.value,
-            color: ctrl.typeColor,
-            onSelect: ctrl.selectGrouping,
-          )),
+          Obx(() =>
+              _OptionChips(
+                options: groupings,
+                selected: ctrl.selectedGrouping.value,
+                color: ctrl.typeColor,
+                onSelect: ctrl.selectGrouping,
+              )),
           SizedBox(height: 2.5.h),
         ],
         if (levels.isNotEmpty) ...[
           _SectionHeader(icon: Ionicons.trophy_outline, title: 'Skill Level'),
           SizedBox(height: 1.h),
-          Obx(() => _OptionChips(
-            options: levels,
-            selected: ctrl.selectedLevel.value,
-            color: ctrl.typeColor,
-            onSelect: ctrl.selectLevel,
-          )),
+          Obx(() =>
+              _OptionChips(
+                options: levels,
+                selected: ctrl.selectedLevel.value,
+                color: ctrl.typeColor,
+                onSelect: ctrl.selectLevel,
+              )),
           SizedBox(height: 2.5.h),
         ],
         if (variants.isNotEmpty) ...[
-          _SectionHeader(icon: Ionicons.list_outline, title: 'Available Options'),
+          _SectionHeader(
+              icon: Ionicons.list_outline, title: 'Available Options'),
           SizedBox(height: 1.h),
-          ...variants.map((v) => Obx(() => _VariantTile(
-            variant: v,
-            isSelected:
-            ctrl.selectedVariantId.value == v['id']?.toString(),
-            color: ctrl.typeColor,
-            onTap: () {
-              ctrl.selectedVariantId.value = v['id']?.toString() ?? '';
-              if (v['grouping'] != null) {
-                ctrl.selectedGrouping.value = v['grouping'];
-              }
-              if (v['level'] != null) {
-                ctrl.selectedLevel.value = v['level'];
-              }
-            },
-          ))),
+          ...variants.map((v) =>
+              Obx(() =>
+                  _VariantTile(
+                    variant: v,
+                    isSelected:
+                    ctrl.selectedVariantId.value == v['id']?.toString(),
+                    color: ctrl.typeColor,
+                    onTap: () {
+                      ctrl.selectedVariantId.value = v['id']?.toString() ?? '';
+                      if (v['grouping'] != null) {
+                        ctrl.selectedGrouping.value = v['grouping'];
+                      }
+                      if (v['level'] != null) {
+                        ctrl.selectedLevel.value = v['level'];
+                      }
+                    },
+                  ))),
         ],
       ],
     );
@@ -602,6 +636,7 @@ class _VariantTile extends StatelessWidget {
   final bool isSelected;
   final Color color;
   final VoidCallback onTap;
+
   const _VariantTile({
     required this.variant,
     required this.isSelected,
@@ -612,7 +647,7 @@ class _VariantTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cap = variant['capacity'] as int? ?? 0;
-    final booked = variant['bookedCount'] as int? ?? 0;
+    final booked = variant['bookedCount']["low"] as int? ?? 0;
     final spots = cap - booked;
     final price = (variant['price'] as num?)?.toDouble() ?? 0;
     final grouping = variant['grouping'] ?? '';
@@ -681,22 +716,24 @@ class _VariantTile extends StatelessWidget {
     );
   }
 
-  Widget _chip(String label, Color c) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-    decoration: BoxDecoration(
-      color: c.withOpacity(0.12),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Text(
-      label[0].toUpperCase() + label.substring(1),
-      style: GoogleFonts.poppins(color: c, fontSize: 9.sp),
-    ),
-  );
+  Widget _chip(String label, Color c) =>
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: c.withOpacity(0.12),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          label[0].toUpperCase() + label.substring(1),
+          style: GoogleFonts.poppins(color: c, fontSize: 9.sp),
+        ),
+      );
 }
 
 
 class _RentalSection extends StatelessWidget {
   final DetailsController ctrl;
+
   const _RentalSection({required this.ctrl});
 
   @override
@@ -732,23 +769,25 @@ class _RentalSection extends StatelessWidget {
         SizedBox(height: 2.5.h),
         _SectionHeader(icon: Ionicons.time_outline, title: 'Rental Duration'),
         SizedBox(height: 1.h),
-        Obx(() => Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFF0A2A3C),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          padding: const EdgeInsets.all(4),
-          child: Row(
-            children: [
-              _durationTab('By Hour', !ctrl.rentByDay.value,
-                      () => ctrl.rentByDay.value = false),
-              _durationTab('By Day', ctrl.rentByDay.value,
-                      () => ctrl.rentByDay.value = true),
-            ],
-          ),
-        )),
+        Obx(() =>
+            Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFF0A2A3C),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              padding: const EdgeInsets.all(4),
+              child: Row(
+                children: [
+                  _durationTab('By Hour', !ctrl.rentByDay.value,
+                          () => ctrl.rentByDay.value = false),
+                  _durationTab('By Day', ctrl.rentByDay.value,
+                          () => ctrl.rentByDay.value = true),
+                ],
+              ),
+            )),
         SizedBox(height: 1.5.h),
-        Obx(() => ctrl.rentByDay.value
+        Obx(() =>
+        ctrl.rentByDay.value
             ? _Stepper(
           label: 'Days',
           value: ctrl.rentalDays.value,
@@ -908,6 +947,7 @@ class _Stepper extends StatelessWidget {
 
 class _CampSection extends StatelessWidget {
   final DetailsController ctrl;
+
   const _CampSection({required this.ctrl});
 
   @override
@@ -980,7 +1020,8 @@ class _CampSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: 2.5.h),
-        _SectionHeader(icon: Ionicons.information_circle_outline, title: 'Camp Details'),
+        _SectionHeader(
+            icon: Ionicons.information_circle_outline, title: 'Camp Details'),
         SizedBox(height: 1.h),
         _InfoCard(children: [
           if (p.durationDays != null)
@@ -1002,48 +1043,53 @@ class _CampSection extends StatelessWidget {
 class _SectionHeader extends StatelessWidget {
   final IconData icon;
   final String title;
+
   const _SectionHeader({required this.icon, required this.title});
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Icon(icon, color: const Color(0xFF00D4AA), size: 16),
-      SizedBox(width: 2.w),
-      Text(
-        title.toUpperCase(),
-        style: GoogleFonts.poppins(
-          color: Colors.white38,
-          fontSize: 9.5.sp,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 1.1,
-        ),
-      ),
-    ],
-  );
+  Widget build(BuildContext context) =>
+      Row(
+        children: [
+          Icon(icon, color: const Color(0xFF00D4AA), size: 16),
+          SizedBox(width: 2.w),
+          Text(
+            title.toUpperCase(),
+            style: GoogleFonts.poppins(
+              color: Colors.white38,
+              fontSize: 9.5.sp,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.1,
+            ),
+          ),
+        ],
+      );
 }
 
 class _InfoCard extends StatelessWidget {
   final List<Widget> children;
+
   const _InfoCard({required this.children});
 
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color: const Color(0xFF0A2A3C),
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: Colors.white.withOpacity(0.05)),
-    ),
-    child: Column(
-      children: children
-          .expand((w) => [
-        w,
-        if (w != children.last)
-          const Divider(height: 1, color: Colors.white10,
-              indent: 16, endIndent: 16),
-      ])
-          .toList(),
-    ),
-  );
+  Widget build(BuildContext context) =>
+      Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF0A2A3C),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Colors.white.withOpacity(0.05)),
+        ),
+        child: Column(
+          children: children
+              .expand((w) =>
+          [
+            w,
+            if (w != children.last)
+              const Divider(height: 1, color: Colors.white10,
+                  indent: 16, endIndent: 16),
+          ])
+              .toList(),
+        ),
+      );
 }
 
 class _InfoRow extends StatelessWidget {
@@ -1051,6 +1097,7 @@ class _InfoRow extends StatelessWidget {
   final String label;
   final String value;
   final Color? valueColor;
+
   const _InfoRow({
     required this.icon,
     required this.label,
@@ -1059,26 +1106,27 @@ class _InfoRow extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.5.h),
-    child: Row(
-      children: [
-        Icon(icon, color: Colors.white38, size: 16),
-        SizedBox(width: 3.w),
-        Expanded(
-          child: Text(label,
-              style: GoogleFonts.poppins(
-                  color: Colors.white54, fontSize: 12.sp)),
+  Widget build(BuildContext context) =>
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.5.h),
+        child: Row(
+          children: [
+            Icon(icon, color: Colors.white38, size: 16),
+            SizedBox(width: 3.w),
+            Expanded(
+              child: Text(label,
+                  style: GoogleFonts.poppins(
+                      color: Colors.white54, fontSize: 12.sp)),
+            ),
+            Text(value,
+                style: GoogleFonts.poppins(
+                  color: valueColor ?? Colors.white,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                )),
+          ],
         ),
-        Text(value,
-            style: GoogleFonts.poppins(
-              color: valueColor ?? Colors.white,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
-            )),
-      ],
-    ),
-  );
+      );
 }
 
 class _OptionChips extends StatelessWidget {
@@ -1086,6 +1134,7 @@ class _OptionChips extends StatelessWidget {
   final String selected;
   final Color color;
   final ValueChanged<String> onSelect;
+
   const _OptionChips({
     required this.options,
     required this.selected,
@@ -1094,69 +1143,74 @@ class _OptionChips extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: 8,
-    runSpacing: 8,
-    children: options.map((o) {
-      final active = selected == o;
-      return GestureDetector(
-        onTap: () => onSelect(o),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding:
-          const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: active ? color.withOpacity(0.15) : const Color(0xFF0A2A3C),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: active ? color.withOpacity(0.6) : Colors.white12,
-              width: active ? 1.5 : 1,
+  Widget build(BuildContext context) =>
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: options.map((o) {
+          final active = selected == o;
+          return GestureDetector(
+            onTap: () => onSelect(o),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              padding:
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: active ? color.withOpacity(0.15) : const Color(
+                    0xFF0A2A3C),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: active ? color.withOpacity(0.6) : Colors.white12,
+                  width: active ? 1.5 : 1,
+                ),
+              ),
+              child: Text(
+                o[0].toUpperCase() + o.substring(1),
+                style: GoogleFonts.poppins(
+                  color: active ? color : Colors.white54,
+                  fontSize: 11.sp,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+                ),
+              ),
             ),
-          ),
-          child: Text(
-            o[0].toUpperCase() + o.substring(1),
-            style: GoogleFonts.poppins(
-              color: active ? color : Colors.white54,
-              fontSize: 11.sp,
-              fontWeight: active ? FontWeight.w700 : FontWeight.w400,
-            ),
-          ),
-        ),
+          );
+        }).toList(),
       );
-    }).toList(),
-  );
 }
 
 class _ErrorBanner extends StatelessWidget {
   final String message;
+
   const _ErrorBanner({required this.message});
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.5.h),
-    decoration: BoxDecoration(
-      color: const Color(0xFFFF6B6B).withOpacity(0.1),
-      borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: const Color(0xFFFF6B6B).withOpacity(0.3)),
-    ),
-    child: Row(
-      children: [
-        const Icon(Ionicons.warning_outline,
-            color: Color(0xFFFF6B6B), size: 16),
-        SizedBox(width: 2.w),
-        Expanded(
-          child: Text(message,
-              style: GoogleFonts.poppins(
-                  color: const Color(0xFFFF6B6B), fontSize: 11.sp)),
+  Widget build(BuildContext context) =>
+      Container(
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.5.h),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFF6B6B).withOpacity(0.1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFFF6B6B).withOpacity(0.3)),
         ),
-      ],
-    ),
-  );
+        child: Row(
+          children: [
+            const Icon(Ionicons.warning_outline,
+                color: Color(0xFFFF6B6B), size: 16),
+            SizedBox(width: 2.w),
+            Expanded(
+              child: Text(message,
+                  style: GoogleFonts.poppins(
+                      color: const Color(0xFFFF6B6B), fontSize: 11.sp)),
+            ),
+          ],
+        ),
+      );
 }
 
 
 class _BottomCTA extends StatelessWidget {
   final DetailsController ctrl;
+
   const _BottomCTA({required this.ctrl});
 
   @override
@@ -1250,10 +1304,16 @@ class _BottomCTA extends StatelessWidget {
 
   String _ctaLabel(DetailType t) {
     switch (t) {
-      case DetailType.session: return 'Book Session';
-      case DetailType.course:  return 'Enroll Now';
-      case DetailType.rental:  return 'Rent Now';
-      case DetailType.camp:    return 'Join Camp';
+      case DetailType.session:
+        return 'Book Session';
+      case DetailType.course:
+        return 'Enroll Now';
+      case DetailType.courseTemplate:
+        return 'Enroll Now';
+      case DetailType.rental:
+        return 'Rent Now';
+      case DetailType.camp:
+        return 'Join Camp';
     }
   }
 }

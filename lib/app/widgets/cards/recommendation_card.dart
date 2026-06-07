@@ -18,10 +18,10 @@ class RecommendationCard extends StatelessWidget {
 
     // Extract properties safely
     final String title = isCourse
-        ? (data['name'] ?? 'Surf Course')
+        ? (data.name ?? 'Surf Course')
         : 'Surf Session';
 
-    final Map<String, dynamic> org = data['organization'] ?? {};
+    final Map<String, dynamic> org = data.organization?.toJson() ?? {};
     final String city = (org['city'] ?? '').toString();
     final String country = (org['country'] ?? '').toString();
     final String location = city.isNotEmpty && country.isNotEmpty
@@ -32,11 +32,11 @@ class RecommendationCard extends StatelessWidget {
     final String orgName = org['name'] ?? 'WaveClub';
 
     // Use course images, or org images, or fallback
-    List<dynamic> images = data['images'] ?? org['images'] ?? [];
+    List<dynamic> images = data.images ?? org['images'] ?? [];
     String imageUrl = images.isNotEmpty
         ? images.first
         : 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=2940&auto=format&fit=crop';
-    final dateStr = isCourse ? data['startDate'] : data['date'];
+    final dateStr = isCourse ? data.startDate : data.date;
 
     String formattedDate = '';
     if (dateStr != null) {

@@ -34,7 +34,7 @@ class ForYouView extends GetView<HomeController> {
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 1, // Single column list for detailed view
                   mainAxisSpacing: 16,
-                  childAspectRatio: 0.85,
+                  childAspectRatio: 1.5,
                 ),
                 itemCount: dataService.categoryItems.length,
                 itemBuilder: (context, index) {

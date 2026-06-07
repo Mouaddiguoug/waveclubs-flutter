@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 import 'package:waveclubs_flutter/app/data/models/equipment_model.dart';
 import 'package:waveclubs_flutter/app/data/models/surf_package_model.dart';
 
 import '../../../data/providers/details_provider.dart';
 
 
-enum DetailType { session, course, rental, camp }
+enum DetailType { session, course, rental, camp,courseTemplate }
 
 class DetailsController extends GetxController {
   final DetailsProvider _provider = DetailsProvider();
@@ -51,6 +52,10 @@ class DetailsController extends GetxController {
           break;
         case DetailType.course:
           rawData.value = await _provider.fetchCourse(itemId);
+          _initCourseDefaults();
+          break;
+          case DetailType.courseTemplate:
+          rawData.value = await _provider.fetchCourseTemplate(itemId);
           _initCourseDefaults();
           break;
         case DetailType.rental:
@@ -108,6 +113,8 @@ class DetailsController extends GetxController {
         return 'Surf Session';
       case DetailType.course:
         return rawData.value?['name'] ?? 'Surf Course';
+        case DetailType.courseTemplate:
+        return rawData.value?['name'] ?? 'Surf Course Template';
       case DetailType.rental:
         return equipment.value?.name ?? 'Equipment Rental';
       case DetailType.camp:
@@ -118,6 +125,7 @@ class DetailsController extends GetxController {
   String get typeLabel {
     switch (itemType) {
       case DetailType.session: return 'Session';
+      case DetailType.courseTemplate: return 'Course Template';
       case DetailType.course:  return 'Course';
       case DetailType.rental:  return 'Rental';
       case DetailType.camp:    return 'Camp';
@@ -128,6 +136,7 @@ class DetailsController extends GetxController {
     switch (itemType) {
       case DetailType.session: return const Color(0xFF0096FF);
       case DetailType.course:  return const Color(0xFF00D4AA);
+      case DetailType.courseTemplate: return const Color(0xFF00D404);
       case DetailType.rental:  return const Color(0xFFFFB347);
       case DetailType.camp:    return const Color(0xFFFF6B6B);
     }
@@ -138,6 +147,7 @@ class DetailsController extends GetxController {
       case DetailType.session:
         final org = rawData.value?['organization'] as Map?;
         return (org?['images'] as List?)?.map((e) => e.toString()).toList() ?? [];
+      case DetailType.courseTemplate:
       case DetailType.course:
         final imgs = rawData.value?['images'] as List?;
         if (imgs != null && imgs.isNotEmpty) {
@@ -162,6 +172,7 @@ class DetailsController extends GetxController {
     switch (itemType) {
       case DetailType.session:
       case DetailType.course:
+      case DetailType.courseTemplate:
         return Map<String, dynamic>.from(
             rawData.value?['organization'] as Map? ?? {});
       case DetailType.rental:
@@ -176,6 +187,7 @@ class DetailsController extends GetxController {
       case DetailType.session:
         return (rawData.value?['price'] as num?)?.toDouble() ?? 0;
       case DetailType.course:
+      case DetailType.courseTemplate:
         if (selectedVariantId.value.isNotEmpty) {
           final variants = (rawData.value?['variants'] as List?) ?? [];
           for (final v in variants) {
@@ -203,13 +215,14 @@ class DetailsController extends GetxController {
         final booked = rawData.value?['bookedCount'] as int? ?? 0;
         return cap - booked;
       case DetailType.course:
+      case DetailType.courseTemplate:
         if (selectedVariantId.value.isNotEmpty) {
           final variants = (rawData.value?['variants'] as List?) ?? [];
           for (final v in variants) {
             final vm = Map<String, dynamic>.from(v as Map);
             if (vm['id']?.toString() == selectedVariantId.value) {
               final cap = vm['capacity'] as int? ?? 0;
-              final booked = vm['bookedCount'] as int? ?? 0;
+              final booked = vm['bookedCount']["low"] as int? ?? 0;
               return cap - booked;
             }
           }
@@ -232,6 +245,7 @@ class DetailsController extends GetxController {
       switch (itemType) {
         case DetailType.session: bookType = 'session'; break;
         case DetailType.course:  bookType = 'course';  break;
+        case DetailType.courseTemplate:  bookType = 'course_template';  break;
         case DetailType.rental:  bookType = 'rental';  break;
         case DetailType.camp:    bookType = 'package'; break;
       }

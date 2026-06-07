@@ -6,7 +6,7 @@ class ApiConstants {
   // Route intelligently based on Emulator/Simulator
   static String get BASE_URL {
     if (Platform.isAndroid) {
-      return "https://api.waveclubs.com";/*"http://10.0.2.2:3000";*//*"http://10.179.120.76:3000"; */
+      return /*"https://api.waveclubs.com";*//*"http://10.0.2.2:3000";*/ "http://10.103.160.76:3000";
     } else {
       return "https://api.waveclubs.com";
     }
@@ -14,7 +14,7 @@ class ApiConstants {
 
   static String get WS_BASE_URL {
     if (Platform.isAndroid) {
-      return "wss://api.waveclubs.com"; // "ws://10.0.2.2:3000" for local Android
+      return /*"wss://api.waveclubs.com";*/  /*"ws://10.0.2.2:3000"*/ "ws://10.103.160.76:3000";
     } else {
       return "wss://api.waveclubs.com";
     }
